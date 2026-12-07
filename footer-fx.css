@@ -1,0 +1,24 @@
+/* Pricing heading: same language as Jack's hero (pixel word + two lines) */
+.pricing-hero .pricing-word{display:block;margin:0 auto;font-size:clamp(4rem,11vw,10rem);line-height:.9;font-weight:650;letter-spacing:-.06em;white-space:nowrap;
+  color:transparent;background-color:var(--cream,#f3e9e2);background-image:linear-gradient(90deg,#1c161b 1px,transparent 1px),linear-gradient(#1c161b 1px,transparent 1px);background-size:6px 6px;-webkit-background-clip:text;background-clip:text;padding-bottom:.04em}
+.pricing-hero .pricing-lines{margin:24px auto 0;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.15;font-weight:500;letter-spacing:-.03em;color:var(--cream,#f3e9e2);text-align:center}
+.pricing-hero .pricing-lines span{color:#8f8189}
+.pricing-hero .pricing-deck{margin-top:16px}
+
+/* Interactive footer wordmark: dim pixel word, a light follows the pointer, the bot walks along */
+.foot-mark{position:relative;overflow:clip;overflow-clip-margin:0;width:min(1300px,calc(100% - clamp(40px,8vw,130px)));margin:24px auto 0;padding-top:72px;cursor:default;user-select:none}
+.foot-word{position:relative;display:block;font-size:clamp(4.5rem,19.5vw,19rem);line-height:1;margin-bottom:-.12em;font-weight:650;letter-spacing:-.065em;white-space:nowrap;text-align:center;
+  color:transparent;background-color:#3a2f39;background-image:linear-gradient(90deg,var(--floor,#171217) 1px,transparent 1px),linear-gradient(var(--floor,#171217) 1px,transparent 1px);background-size:7px 7px;-webkit-background-clip:text;background-clip:text;padding-bottom:.02em}
+.foot-lit{position:absolute;inset:0;color:transparent;
+  background-color:transparent;background-image:linear-gradient(90deg,var(--floor,#171217) 1px,transparent 1px),linear-gradient(var(--floor,#171217) 1px,transparent 1px),radial-gradient(circle at var(--x,50%) var(--y,60%),#fff3e6 0,#c39bff 9%,#7a55e6 20%,transparent 34%);
+  background-size:7px 7px,7px 7px,100% 100%;-webkit-background-clip:text;background-clip:text;transition:opacity .4s;opacity:var(--on,0)}
+.foot-mark:hover .foot-lit,.foot-mark.is-auto .foot-lit{--on:1}
+.foot-bot.cog-mascot{position:absolute;top:0;left:0;--mascot-width:80px;width:80px;translate:var(--bx,50vw) 0;transition:translate .5s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 10px 14px #0008)}
+@media(max-width:620px){.foot-mark{width:calc(100% - 34px);padding-top:52px}.foot-bot.cog-mascot{--mascot-width:56px;width:56px}}
+@media(prefers-reduced-motion:reduce){.foot-bot.cog-mascot{transition:none}}
+
+/* Landing pricing teaser: centred section head above the plan strip, like every other section */
+.teaser .teaser-head{text-align:center;margin:0 auto 40px;max-width:760px}
+.teaser .teaser-head h2{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.02}
+.teaser .teaser-head p:last-child{margin:16px auto 0;color:var(--sub,#bfb2b8);max-width:520px}
+@media(min-width:901px){.teaser .teaser-in{grid-template-columns:1fr auto;align-items:center}}

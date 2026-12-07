@@ -1,0 +1,13 @@
+/* Jack's hero, polished: his centred cover (scene → pixel wordmark → two lines → copy → buttons)
+   on one 8px spacing scale. Tight inside a group, loose between groups. */
+.hero.hero-jack{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center;
+  min-height:100svh;padding:140px 0 88px;width:min(1300px,calc(100% - clamp(40px,8vw,130px)));margin-inline:auto}
+.hero-jack .hero-scene.memory-scene{order:0;width:min(440px,80vw);max-width:none;scale:1;margin:0 0 8px;align-self:center;justify-self:auto}
+.hero-jack .pixel-word{order:1;margin:0;font-size:clamp(4.5rem,13.5vw,12.5rem);line-height:.9;letter-spacing:-.06em;padding-bottom:.04em}
+.hero-jack .hero-lines{order:2;margin:24px 0 0;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1.15;font-weight:500;letter-spacing:-.03em;color:var(--cream)}
+.hero-jack .hero-lines span{color:#8f8189}
+.hero-jack .hero-desc{order:3;margin:16px auto 0;max-width:520px;font-size:1.05rem;line-height:1.55;color:#bfb2b8}
+.hero-jack .hero-actions{order:4;justify-content:center;margin-top:40px}
+.hero-jack .hero-caption{order:5;justify-self:auto;margin-top:16px}
+@media(max-width:620px){.hero.hero-jack{width:calc(100% - 34px);padding:110px 0 64px;min-height:auto}
+ .hero-jack .pixel-word{font-size:clamp(3.6rem,19vw,6rem)}.hero-jack .hero-lines{margin-top:16px}.hero-jack .hero-actions{margin-top:32px;flex-direction:column;width:100%}.hero-jack .hero-actions .button{width:100%}}

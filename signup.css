@@ -1,0 +1,53 @@
+/* Signup page, built from the demo's own tokens in landing.css */
+#pixel-field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.signup{display:grid;grid-template-columns:1fr minmax(0,460px);gap:clamp(40px,7vw,110px);align-items:center;min-height:100svh;padding:140px 0 90px}
+.pricing-kicker{font:500 .78rem/1.5 var(--mono);color:#c5b7c0;letter-spacing:.04em}
+.signup-pitch h1{font-size:clamp(3.2rem,6.4vw,6rem);font-weight:600;line-height:.98;letter-spacing:-.06em;color:var(--cream);margin-top:22px}
+.signup-deck{color:#ded3d1;font-size:clamp(1.04rem,1.45vw,1.21rem);max-width:470px;margin-top:22px}
+.signup-steps{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:0;max-width:470px}
+.signup-steps li{display:flex;gap:16px;border-top:1px solid var(--line);padding:15px 0;color:var(--muted)}
+.signup-steps li:last-child{border-bottom:1px solid var(--line)}
+.signup-steps span{font:500 .78rem/1.9 var(--mono);color:#e8c1d8}
+.signup-card{background:#1b171c;border:1px solid #51424e;border-radius:20px;padding:clamp(26px,3vw,38px);box-shadow:0 22px 62px #120e1399}
+.signup-pet{image-rendering:pixelated;margin-bottom:18px}
+.signup-plan{display:inline-block;font:500 .72rem/1.5 var(--mono);color:#e8c1d8;border:1px solid #60515d;border-radius:99px;padding:5px 12px;margin-bottom:16px}
+.signup-card h2{font-size:2rem;color:var(--cream)}
+.signup-sub{color:var(--muted);margin:8px 0 24px}
+.oauth{display:grid;gap:10px}
+.oauth .button,#mail .button,#done .button{width:100%;gap:10px}
+.oauth svg{width:18px;height:18px}
+#done .button{margin-top:10px}
+.signup-or{display:flex;align-items:center;gap:12px;margin:22px 0;font:500 .72rem var(--mono);color:var(--sub)}
+.signup-or::before,.signup-or::after{content:"";flex:1;height:1px;background:var(--line)}
+#mail{display:grid;gap:10px}
+#mail label{font-size:.85rem;color:var(--muted)}
+#mail input{min-height:52px;padding:0 18px;border-radius:14px;border:1px solid #60515d;background:#171419;color:#fff;font:inherit;font-size:.96rem}
+#mail input:focus-visible{outline:2px solid #e8c1d8;outline-offset:2px}
+.signup-fine{margin-top:20px;font-size:.82rem;color:var(--sub)}
+.signup-fine a{text-decoration:underline}
+@media (max-width:860px){.signup{grid-template-columns:1fr;padding-top:110px;min-height:0}.signup-card{order:-1}}
+
+/* v3: step states + connect-agent step */
+.signup-steps li{transition:color .2s}
+.signup-steps li.is-now{color:#fff}
+.signup-steps li.is-now span{color:var(--cream)}
+.signup-steps li.is-done{color:var(--sub)}
+.signup-steps li.is-done span::after{content:" ✓";color:#7fd6a4}
+#inbox .button,#done .button{width:100%;margin-top:10px}
+.agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.agent-tile{display:grid;justify-items:start;gap:4px;padding:16px;border:1px solid #60515d;border-radius:14px;background:#171419;color:#fff;text-align:left;transition:border-color .15s,background .15s}
+.agent-tile:hover{border-color:#9b8297;background:#221b23}
+.agent-tile[aria-checked=true]{border-color:var(--cream);background:#2c232c}
+.agent-tile img{width:26px;height:26px;object-fit:contain;margin-bottom:8px}
+.agent-tile span{font-weight:550;font-size:.96rem}
+.agent-tile small{font:500 .68rem/1.4 var(--mono);color:var(--sub)}
+.agent-tile.is-on small{color:#7fd6a4}
+#install{margin-top:20px}
+.install-label{font-size:.88rem;color:var(--muted);margin-bottom:10px}
+.install-label b{color:#fff;font-weight:550}
+.install-cmd{margin:0;padding:16px;border-radius:12px;background:#0f0c10;border:1px solid #392e39;overflow-x:auto;font:500 .78rem/1.6 var(--mono);color:#f3e9de;white-space:pre}
+.install-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.install-row .button{width:100%}
+.signup-plan.ok{display:inline-flex;align-items:center;gap:8px;color:#7fd6a4;border-color:#3d6a52}
+.signup-plan.ok i{width:7px;height:7px;border-radius:50%;background:#2fcf7a}
+@media(max-width:400px){.install-row{grid-template-columns:1fr}}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What we did · Cognitum site</title>
+<meta name="claude:search" content="Change notes for the Cognitum website design preview: what was rebuilt on the landing, pricing and signup pages, starting from the original demo. A dark, single-column write-up listing each page and the decisions behind it.">
+<link rel="icon" href="pocket-brain-mark.png">
+<link rel="stylesheet" href="landing.css"><link rel="stylesheet" href="shared.css?v=4"><link rel="stylesheet" href="nav.css?v=3">
+<style>
+/* VOICE calm change log · IDEA a release note · PICTURE the site itself, linked · COLOUR the site's own plum + cream · TYPE the site's Geist · LAYOUT one reading column */
+main.notes{width:min(760px,calc(100% - 34px));margin:0 auto;padding:140px 0 120px;color:#ded3d1}
+.notes h1{margin:0;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:500;letter-spacing:-.045em;line-height:1.05;color:var(--cream)}
+.notes .lede{margin:16px 0 0;font-size:1.1rem;line-height:1.55;color:#bfb2b8}
+.notes h2{margin:56px 0 0;font-size:1.5rem;font-weight:550;letter-spacing:-.025em;color:var(--cream)}
+.notes h2 a{color:inherit}
+.notes ul{margin:16px 0 0;padding-left:20px;line-height:1.6}
+.notes li+li{margin-top:8px}
+.notes b{color:#fff;font-weight:550}
+.notes .meta{margin-top:12px;font-size:.9rem;color:#8f8189}
+.notes .open{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+</style></head><body>
+<header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="index.html" aria-label="Cognitum home"><img src="pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="index.html">Landing</a><a href="pricing.html">Pricing</a><a href="signup.html">Signup</a></nav><a class="button button-primary nav-cta" href="index.html">Open the site</a></div></div></header>
+<main class="notes">
+<h1>What we did</h1>
+<p class="lede">The Cognitum public site (landing, pricing and signup, desktop and mobile), rebuilt from Jack's demo. Same product, same copy facts and the same sign-up flow; a cleaner, more consistent look.</p>
+<p class="meta">Design preview by Varad. Brand kit and final logo still to come from Jo.</p>
+<div class="open"><a class="button button-primary" href="index.html">Open the landing page</a><a class="button button-quiet" href="pricing.html">Pricing</a><a class="button button-quiet" href="signup.html">Signup</a></div>
+
+<h2>Across the whole site</h2>
+<ul>
+<li><b>One nav bar</b> on every page: logo left, links centred, Sign in and Start free right, same width as the content.</li>
+<li><b>One button style</b> everywhere: same height, padding and corner radius.</li>
+<li><b>One spacing rule</b> on an 8px scale: things that belong together sit close, separate groups get more room.</li>
+<li><b>Centred layout</b> to match the hero: every section heading sits on the page's centre line.</li>
+<li><b>Smooth page changes</b>: moving between pages fades instead of jumping.</li>
+<li><b>Interactive footer</b>: a giant pixel "Cognitum" wordmark lights up under your cursor while the bot walks along to follow it.</li>
+<li><b>Mobile</b>: a proper menu, full-width buttons and stacked layouts.</li>
+</ul>
+
+<h2><a href="index.html">Landing page</a></h2>
+<ul>
+<li><b>Hero</b>: Jack's scene, pixel wordmark and lines kept, polished onto the spacing rule and centred on the first screen.</li>
+<li><b>How it works</b>: new three-step section (correct once, approve, every agent recalls it) with a "Works with" row of real agent logos.</li>
+<li><b>Memory section</b>: was mostly empty; now shows a Claude Code correction becoming an approved rule that Codex recalls days later.</li>
+<li><b>Pricing teaser</b>: new section with a centred heading and the three plans, linking to the pricing page.</li>
+<li><b>FAQ</b>: clearer open/close icons, more questions.</li>
+</ul>
+
+<h2><a href="pricing.html">Pricing page</a></h2>
+<ul>
+<li><b>Plan picker</b>: choose Free, Pro or Teams on the left; a banner with the waving bot, a Free-vs-selected comparison and a billing card update on the right.</li>
+<li><b>Full comparison table</b> of every feature across the three plans.</li>
+<li><b>More FAQ answers</b> about billing and trials. Prices match LAM Lab's current plans.</li>
+</ul>
+
+<h2><a href="signup.html">Signup page</a></h2>
+<ul>
+<li><b>New split layout</b>: form card on the left with a Sign up / Log in toggle; an art panel on the right.</li>
+<li><b>Art panel</b>: a stack of glass "lesson" cards with the bot on top; every 5 seconds a different card lights up and the caption tells the story.</li>
+<li><b>Real flow</b>: GitHub, Google or email link, then connect your first agent with an install command, then done.</li>
+</ul>
+
+<h2>Still to do</h2>
+<ul>
+<li>Swap in the real logo and brand kit from Jo.</li>
+<li>Hook the sign-in buttons up to real GitHub and Google login (they are demo buttons for now).</li>
+</ul>
+</main>
+</body></html>

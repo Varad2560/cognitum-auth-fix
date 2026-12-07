@@ -1,0 +1,103 @@
+/* v3 polish: new landing sections, FAQ, footer, mobile fixes. Uses the demo's tokens. */
+.nowrap{white-space:nowrap}
+
+/* How it works */
+.how{padding-block:clamp(60px,7vw,110px) clamp(30px,4vw,60px)}
+.how-kick{font:500 .74rem/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#e8c1d8;margin-bottom:16px}
+.how-head h2{font-size:clamp(2.6rem,5vw,4.6rem);line-height:1.02}
+.how-steps{list-style:none;padding:0;margin:48px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.how-steps li{display:flex;flex-direction:column;gap:10px;padding:26px;border:1px solid #51424e;border-radius:18px;background:#1b171c}
+.how-n{font:500 .78rem var(--mono);color:#e8c1d8}
+.how-steps h3{font-size:1.6rem;color:var(--cream)}
+.how-steps p{color:var(--muted);font-size:.98rem;flex:1}
+.how-steps code{display:flex;align-items:center;gap:8px;margin-top:8px;padding:10px 12px;border-radius:10px;background:#0f0c10;border:1px solid #392e39;font:500 .76rem var(--mono);color:#f3e9de}
+.ok{width:7px;height:7px;border-radius:50%;background:#2fcf7a;flex:none}
+.works{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:28px;padding:18px 22px;border:1px solid #392e39;border-radius:14px}
+.works>span{font:500 .72rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sub)}
+.works ul{list-style:none;padding:0;margin:0;display:flex;gap:26px;flex-wrap:wrap}
+.works li{display:flex;align-items:center;gap:9px;color:#fff;font-weight:500}
+.works img{object-fit:contain}
+
+/* Pricing teaser */
+.teaser{padding-block:clamp(40px,6vw,90px)}
+.teaser-in{display:grid;grid-template-columns:1fr 1.5fr auto;gap:32px;align-items:center;padding:clamp(24px,3.4vw,44px);border:1px solid #51424e;border-radius:22px;
+  background:radial-gradient(80% 140% at 100% 0,#3a2650 0,#1b171c 60%)}
+.teaser h2{font-size:clamp(2rem,3.4vw,3rem);line-height:1.04}
+.teaser-plans{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.teaser-plans li{display:grid;gap:2px;padding:16px;border:1px solid #60515d;border-radius:14px;background:#171419}
+.teaser-plans li.is-pro{border-color:var(--cream);background:#2c232c}
+.teaser-plans b{font-weight:550;color:#fff}
+.teaser-plans span{font-size:1.7rem;font-weight:600;letter-spacing:-.04em;color:var(--cream)}
+.teaser-plans em{font-style:normal;font-size:.82rem;color:var(--sub);font-weight:400;letter-spacing:0}
+.teaser-plans small{font-size:.8rem;color:var(--sub)}
+
+/* FAQ: plus/minus instead of browser triangles */
+.faq-list summary,.pricing-answers summary{list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq-list summary::-webkit-details-marker,.pricing-answers summary::-webkit-details-marker{display:none}
+.faq-list summary::after,.pricing-answers summary::after{content:"+";flex:none;width:26px;height:26px;display:grid;place-items:center;border:1px solid #60515d;border-radius:50%;color:#e8c1d8;font-size:1rem;line-height:1;transition:transform .2s}
+.faq-list details[open] summary::after,.pricing-answers details[open] summary::after{transform:rotate(45deg)}
+
+/* End CTA */
+.end-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:27px}
+.end .end-actions .button{margin-top:0}
+
+/* Footer */
+footer{background:var(--floor);border-top:1px solid #392e39}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-block:56px 30px;font-size:.9rem}
+.foot-grid h4{font:500 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sub);margin:0 0 14px}
+.foot-grid>div{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.foot-grid>div>a:not(.brand):not(.button){color:#c9b9be}
+.foot-grid>div>a:not(.brand):not(.button):hover{color:#fff}
+.foot-brand p{color:#c9b9be;max-width:260px}
+.foot-cta{min-height:40px;padding:8px 16px;font-size:.84rem;margin-top:6px}
+.foot-base{grid-column:1/-1;flex-direction:row!important;justify-content:space-between;align-items:center!important;border-top:1px solid #392e39;padding-top:20px;font:500 .74rem var(--mono);color:var(--sub)}
+.foot-base .motion-control{background:none;border:1px solid #60515d;border-radius:99px;color:#c9b9be;padding:5px 12px;font:inherit}
+
+@media(max-width:850px){
+  .how-steps{grid-template-columns:1fr}
+  .teaser-in{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-brand{grid-column:1/-1}
+}
+@media(max-width:620px){
+  .teaser-plans{grid-template-columns:1fr}
+  .teaser-plans li{grid-template-columns:1fr auto;align-items:baseline}
+  .teaser-plans small{grid-column:1/-1}
+  .works{gap:14px}.works ul{gap:16px}
+  .preview-shell iframe{height:640px}
+  .end h2{font-size:clamp(2.3rem,10vw,3rem)}
+  .foot-grid{padding-block:40px 24px}
+}
+@media(max-width:1180px){
+  .teaser-in{grid-template-columns:1fr auto;row-gap:26px}
+  .teaser-plans{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:620px){.teaser-in{grid-template-columns:1fr}.teaser-in>.button{grid-row:3}}
+
+/* Nav: one pill shape in both states (was 20px corners when scrolled) */
+.nav-inner,.site-header.scrolled .nav-inner{border-radius:999px}
+.site-header.scrolled .nav-inner{padding:0 7px 0 16px}
+.site-header.scrolled .nav-cta{border-radius:999px}
+.nav-cta{border-radius:999px;padding-inline:18px}
+@media(max-width:660px){.site-header .menu-sheet{border-radius:22px}}
+
+/* Hero: say what it does; brand word moves to nav */
+.hero{min-height:auto;padding-bottom:80px}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;margin:26px auto 22px;padding:5px 14px 5px 5px;border:1px solid #554951;border-radius:999px;background:#1b171d;font-size:.86rem;color:#dcd2d3;transition:border-color .2s}
+.hero-badge:hover{border-color:#9b8297;color:#fff}
+.hero-badge-tag{padding:3px 10px;border-radius:999px;background:var(--cream);color:#201820;font-weight:600;font-size:.76rem}
+.hero-title{max-width:21ch;margin:0 auto;font-size:clamp(2.5rem,5.6vw,4.9rem);font-weight:600;line-height:1.02;letter-spacing:-.055em;color:var(--cream);text-wrap:balance}
+.hero-pix{color:transparent;background-color:var(--cream);background-image:linear-gradient(90deg,#211b21 1px,transparent 1px),linear-gradient(#211b21 1px,transparent 1px);background-size:4px 4px;-webkit-background-clip:text;background-clip:text}
+.hero-desc{max-width:560px;font-size:1.08rem}
+@media(max-width:620px){.hero{padding-bottom:60px}.hero-title{font-size:clamp(2.1rem,9.6vw,2.8rem)}.hero-badge{font-size:.76rem;margin:18px auto 16px}}
+
+/* Pricing bot waves */
+.picker-bot{--mascot-width:88px;position:relative;z-index:1;filter:drop-shadow(0 10px 14px #140a2088)}
+@media(max-width:780px){.picker-bot{--mascot-width:58px}}
+
+/* One type scale for page headlines (pricing + signup match the landing hero) */
+.pricing-hero{padding:clamp(130px,13vw,170px) 0 clamp(48px,6vw,80px)}
+.pricing-hero h1,.signup-pitch h1{font-size:clamp(2.5rem,5.6vw,4.9rem);font-weight:600;line-height:1.02;letter-spacing:-.055em}
+.pricing-deck{font-size:1.08rem}
+.plans-heading h2,.compare h2,.pricing-notes h2{font-size:clamp(2rem,3.6vw,3.2rem)}
+@media(max-width:620px){.pricing-hero h1,.signup-pitch h1{font-size:clamp(2.1rem,9.6vw,2.8rem)}.pricing-hero{padding:110px 0 40px}}

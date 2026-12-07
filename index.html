@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="description" content="Cognitum by LAM Lab. Shared memory for coding agents."><meta name="theme-color" content="#211b21">
+<title>Cognitum by LAM Lab — Shared memory for coding agents</title><meta name="claude:search" content="Design preview of the Cognitum website by LAM Lab: shared memory for coding agents. A dark landing page with a pixel wordmark hero, how-it-works steps, pricing and signup pages, and an interactive footer."><link rel="icon" href="pocket-brain-mark.png"><link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="landing.css"><link rel="stylesheet" href="pixel-motion-pocket.css"><link rel="stylesheet" href="pocket-brain-motion.css"><script defer src="landing.js"></script><script defer src="pixel-motion.js"></script><script defer src="pocket-brain-motion.js"></script>
+<link rel="stylesheet" href="memory-scene.css"><script defer src="memory-scene.js"></script>
+<link rel="stylesheet" href="shared.css?v=4">
+  <link rel="stylesheet" href="polish.css?v=3">
+  <link rel="stylesheet" href="nav.css?v=3">
+  <link rel="stylesheet" href="hero.css?v=10">
+  <link rel="stylesheet" href="hero-jack.css?v=1">
+  <link rel="stylesheet" href="center.css?v=1">
+  <link rel="stylesheet" href="footer-fx.css?v=2"><script defer src="footer-fx.js?v=1"></script>
+  <link rel="stylesheet" href="story.css?v=5">
+  <script defer src="shared.js?v=4"></script>
+</head>
+<body>
+<canvas id="pixel-field" aria-hidden="true"></canvas>
+<svg class="wave-mesh" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="wave-fade"><stop stop-color="#fff"/><stop offset=".46" stop-color="#666"/><stop offset=".55" stop-color="#777"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="wave-window"><path d="M0 0h1200v800H0z" fill="url(#wave-fade)"/></mask>
+<path id="wave-upper" d="M-70 210Q76 86 209 154T475 211T749 185T1004 94T1280 98"/><path id="wave-lower" d="M-70 555Q80 669 210 590T488 542T756 616T1010 607T1280 509"/>
+</defs><g mask="url(#wave-window)">
+<g class="wave-train wave-train--top"><use href="#wave-upper" y="-100"/><use href="#wave-upper" y="-80"/><use href="#wave-upper" y="-60"/><use href="#wave-upper" y="-40"/><use href="#wave-upper" y="-20"/><use href="#wave-upper" y="0"/><use href="#wave-upper" y="20"/><use href="#wave-upper" y="40"/><use href="#wave-upper" y="60"/><use href="#wave-upper" y="80"/><use href="#wave-upper" y="100"/></g>
+<g class="wave-train wave-train--bottom"><use href="#wave-lower" y="-110"/><use href="#wave-lower" y="-90"/><use href="#wave-lower" y="-70"/><use href="#wave-lower" y="-50"/><use href="#wave-lower" y="-30"/><use href="#wave-lower" y="-10"/><use href="#wave-lower" y="10"/><use href="#wave-lower" y="30"/><use href="#wave-lower" y="50"/><use href="#wave-lower" y="70"/><use href="#wave-lower" y="90"/><use href="#wave-lower" y="110"/></g></g></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="index.html" aria-label="Cognitum home"><img src="pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="index.html#product">Explore</a><a href="index.html#memory">Memory</a><a href="pricing.html">Pricing</a><a href="index.html#faq">FAQ</a><a href="https://www.lamlab.ai/cognition/install">Docs</a></nav><a class="mobile-pricing" href="pricing.html">Pricing</a><a class="nav-signin" href="signup.html">Sign in</a><a class="button button-primary nav-cta" href="signup.html">Start free</a></div></div></header>
+<main id="main">
+<section class="hero hero-jack" aria-labelledby="hero-title">
+<div class="hero-scene memory-scene">
+<svg viewBox="0 0 420 154" role="img" aria-label="Illustration: ChatGPT, Claude, Cursor, Codex and Gemini drop their lessons into one shared memory.">
+<path d="M24 136h371" stroke="#987987" stroke-opacity=".44" stroke-width="1" stroke-dasharray="1 5" shape-rendering="crispEdges"/>
+<image class="scene-bot" href="pocket-brain-hero.png" x="120" y="-13" width="140" height="158"/>
+
+<g class="scene-box scene-spots" data-sprite="cartridge">
+  <path fill="#d2a88f" d="M323 91h52v3h4v3h3v25h-4v7h-58v-7h-4V97h3v-3h4z"/>
+  <path fill="#68515a" d="M323 93h52v3h4v4h-60v-4h4z"/>
+  <path fill="#201921" d="M324 96h50v7h-50z"/>
+  <path fill="#9d776f" d="M326 96h46v1h-46z"/>
+  <path fill="#141218" d="M326 98h46v5h-46z"/>
+  <path fill="#bd9482" d="M318 102h62v2h-62z"/>
+</g>
+<g class="scene-agent" transform="translate(49 109)" data-agent="chatgpt">
+<title>ChatGPT</title><svg class="scene-agent-logo" aria-hidden="true" x="-17" y="-17" width="34" height="34" xmlns="http://www.w3.org/2000/svg" viewBox="146 226 269 267"><path d="M249.176 323.434V298.276C249.176 296.158 249.971 294.569 251.825 293.509L302.406 264.381C309.29 260.409 317.5 258.555 325.973 258.555C357.75 258.555 377.877 283.185 377.877 309.399C377.877 311.253 377.877 313.371 377.611 315.49L325.178 284.771C322.001 282.919 318.822 282.919 315.645 284.771L249.176 323.434ZM367.283 421.415V361.301C367.283 357.592 365.694 354.945 362.516 353.092L296.048 314.43L317.763 301.982C319.617 300.925 321.206 300.925 323.058 301.982L373.639 331.112C388.205 339.586 398.003 357.592 398.003 375.069C398.003 395.195 386.087 413.733 367.283 421.412V421.415ZM233.553 368.452L211.838 355.742C209.986 354.684 209.19 353.095 209.19 350.975V292.718C209.19 264.383 230.905 242.932 260.301 242.932C271.423 242.932 281.748 246.641 290.49 253.26L238.321 283.449C235.146 285.303 233.555 287.951 233.555 291.659V368.455L233.553 368.452ZM280.292 395.462L249.176 377.985V340.913L280.292 323.436L311.407 340.913V377.985L280.292 395.462ZM300.286 475.968C289.163 475.968 278.837 472.259 270.097 465.64L322.264 435.449C325.441 433.597 327.03 430.949 327.03 427.239V350.445L349.011 363.155C350.865 364.213 351.66 365.802 351.66 367.922V426.179C351.66 454.514 329.679 475.965 300.286 475.965V475.968ZM237.525 416.915L186.944 387.785C172.378 379.31 162.582 361.305 162.582 343.827C162.582 323.436 174.763 305.164 193.563 297.485V357.861C193.563 361.571 195.154 364.217 198.33 366.071L264.535 404.467L242.82 416.915C240.967 417.972 239.377 417.972 237.525 416.915ZM234.614 460.343C204.689 460.343 182.71 437.833 182.71 410.028C182.71 407.91 182.976 405.792 183.238 403.672L235.405 433.863C238.582 435.715 241.763 435.715 244.938 433.863L311.407 395.466V420.622C311.407 422.742 310.612 424.331 308.758 425.389L258.179 454.519C251.293 458.491 243.083 460.343 234.611 460.343H234.614ZM300.286 491.854C332.329 491.854 359.073 469.082 365.167 438.892C394.825 431.211 413.892 403.406 413.892 375.073C413.892 356.535 405.948 338.529 391.648 325.552C392.972 319.991 393.766 314.43 393.766 308.87C393.766 271.003 363.048 242.666 327.562 242.666C320.413 242.666 313.528 243.723 306.644 246.109C294.725 234.457 278.307 227.042 260.301 227.042C228.258 227.042 201.513 249.815 195.42 280.004C165.761 287.685 146.694 315.49 146.694 343.824C146.694 362.362 154.638 380.368 168.938 393.344C167.613 398.906 166.819 404.467 166.819 410.027C166.819 447.894 197.538 476.231 233.024 476.231C240.172 476.231 247.058 475.173 253.943 472.788C265.859 484.441 282.278 491.854 300.286 491.854Z" fill="white"/>
+</svg><g class="scene-eyes" style="--eye-beat:0.00s" shape-rendering="crispEdges"><path fill="#f5eee7" d="M-4 -2h2v4h-2zM2 -2h2v4h-2z"/></g>
+</g>
+<g class="scene-agent" transform="translate(85 122)" data-agent="claude">
+<title>Claude</title><svg class="scene-agent-logo" aria-hidden="true" x="-18" y="-18" width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 248 248"><path d="M52.4285 162.873L98.7844 136.879L99.5485 134.602L98.7844 133.334H96.4921L88.7237 132.862L62.2346 132.153L39.3113 131.207L17.0249 130.026L11.4214 128.844L6.2 121.873L6.7094 118.447L11.4214 115.257L18.171 115.847L33.0711 116.911L55.485 118.447L71.6586 119.392L95.728 121.873H99.5485L100.058 120.337L98.7844 119.392L97.7656 118.447L74.5877 102.732L49.4995 86.1905L36.3823 76.62L29.3779 71.7757L25.8121 67.2858L24.2839 57.3608L30.6515 50.2716L39.3113 50.8623L41.4763 51.4531L50.2636 58.1879L68.9842 72.7209L93.4357 90.6804L97.0015 93.6343L98.4374 92.6652L98.6571 91.9801L97.0015 89.2625L83.757 65.2772L69.621 40.8192L63.2534 30.6579L61.5978 24.632C60.9565 22.1032 60.579 20.0111 60.579 17.4246L67.8381 7.49965L71.9133 6.19995L81.7193 7.49965L85.7946 11.0443L91.9074 24.9865L101.714 46.8451L116.996 76.62L121.453 85.4816L123.873 93.6343L124.764 96.1155H126.292V94.6976L127.566 77.9197L129.858 57.3608L132.15 30.8942L132.915 23.4505L136.608 14.4708L143.994 9.62643L149.725 12.344L154.437 19.0788L153.8 23.4505L150.998 41.6463L145.522 70.1215L141.957 89.2625H143.994L146.414 86.7813L156.093 74.0206L172.266 53.698L179.398 45.6635L187.803 36.802L193.152 32.5484H203.34L210.726 43.6549L207.415 55.1159L196.972 68.3492L188.312 79.5739L175.896 96.2095L168.191 109.585L168.882 110.689L170.738 110.53L198.755 104.504L213.91 101.787L231.994 98.7149L240.144 102.496L241.036 106.395L237.852 114.311L218.495 119.037L195.826 123.645L162.07 131.592L161.696 131.893L162.137 132.547L177.36 133.925L183.855 134.279H199.774L229.447 136.524L237.215 141.605L241.8 147.867L241.036 152.711L229.065 158.737L213.019 154.956L175.45 145.977L162.587 142.787H160.805V143.85L171.502 154.366L191.242 172.089L215.82 195.011L217.094 200.682L213.91 205.172L210.599 204.699L188.949 188.394L180.544 181.069L161.696 165.118H160.422V166.772L164.752 173.152L187.803 207.771L188.949 218.405L187.294 221.832L181.308 223.959L174.813 222.777L161.187 203.754L147.305 182.486L136.098 163.345L134.745 164.2L128.075 235.42L125.019 239.082L117.887 241.8L111.902 237.31L108.718 229.984L111.902 215.452L115.722 196.547L118.779 181.541L121.58 162.873L123.291 156.636L123.14 156.219L121.773 156.449L107.699 175.752L86.304 204.699L69.3663 222.777L65.291 224.431L58.2867 220.768L58.9235 214.27L62.8713 208.48L86.304 178.705L100.44 160.155L109.551 149.507L109.462 147.967L108.959 147.924L46.6977 188.512L35.6182 189.93L30.7788 185.44L31.4156 178.115L33.7079 175.752L52.4285 162.873Z" fill="#D97757"/>
+</svg>
+</g>
+<g class="scene-agent" transform="translate(122 109)" data-agent="cursor">
+<title>Cursor</title><svg class="scene-agent-logo" aria-hidden="true" x="-16" y="-17" width="34" height="34" xmlns="http://www.w3.org/2000/svg" viewBox="95 72 323 368"><path d="m410.344 159.545-146.38-84.5111c-4.7-2.7145-10.5-2.7145-15.2 0l-146.373 84.5111c-3.9515 2.282-6.391 6.501-6.391 11.071v170.418c0 4.569 2.4395 8.789 6.391 11.07l146.379 84.512c4.701 2.714 10.501 2.714 15.201 0l146.38-84.512c3.951-2.281 6.391-6.501 6.391-11.07v-170.418c0-4.57-2.44-8.789-6.391-11.071zm-9.195 17.902-141.308 244.751c-.955 1.65-3.477.976-3.477-.934v-160.261c0-3.203-1.711-6.164-4.487-7.772l-138.786-80.127c-1.65-.956-.976-3.478.934-3.478h282.616c4.013 0 6.522 4.35 4.515 7.828h-.007z" fill="#edecec"/></svg><g class="scene-eyes" style="--eye-beat:0.98s" shape-rendering="crispEdges"><path fill="#f5eee7" d="M-6 -7h2v4h-2zM-1 -7h2v4h-2z"/></g>
+</g>
+<g class="scene-agent" transform="translate(245 108)" data-agent="codex">
+<title>Codex</title><svg class="scene-agent-logo" aria-hidden="true" x="-17" y="-17" width="34" height="34" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path clip-rule="evenodd" d="M8.086.457a6.105 6.105 0 013.046-.415c1.333.153 2.521.72 3.564 1.7a.117.117 0 00.107.029c1.408-.346 2.762-.224 4.061.366l.063.03.154.076c1.357.703 2.33 1.77 2.918 3.198.278.679.418 1.388.421 2.126a5.655 5.655 0 01-.18 1.631.167.167 0 00.04.155 5.982 5.982 0 011.578 2.891c.385 1.901-.01 3.615-1.183 5.14l-.182.22a6.063 6.063 0 01-2.934 1.851.162.162 0 00-.108.102c-.255.736-.511 1.364-.987 1.992-1.199 1.582-2.962 2.462-4.948 2.451-1.583-.008-2.986-.587-4.21-1.736a.145.145 0 00-.14-.032c-.518.167-1.04.191-1.604.185a5.924 5.924 0 01-2.595-.622 6.058 6.058 0 01-2.146-1.781c-.203-.269-.404-.522-.551-.821a7.74 7.74 0 01-.495-1.283 6.11 6.11 0 01-.017-3.064.166.166 0 00.008-.074.115.115 0 00-.037-.064 5.958 5.958 0 01-1.38-2.202 5.196 5.196 0 01-.333-1.589 6.915 6.915 0 01.188-2.132c.45-1.484 1.309-2.648 2.577-3.493.282-.188.55-.334.802-.438.286-.12.573-.22.861-.304a.129.129 0 00.087-.087A6.016 6.016 0 015.635 2.31C6.315 1.464 7.132.846 8.086.457zm-.804 7.85a.848.848 0 00-1.473.842l1.694 2.965-1.688 2.848a.849.849 0 001.46.864l1.94-3.272a.849.849 0 00.007-.854l-1.94-3.393zm5.446 6.24a.849.849 0 000 1.695h4.848a.849.849 0 000-1.696h-4.848z" fill="#C1B5F1" fill-rule="evenodd"/></svg>
+</g>
+<g class="scene-agent" transform="translate(283 122)" data-agent="gemini">
+<title>Gemini</title><image class="scene-agent-logo" aria-hidden="true" x="-17" y="-17" width="34" height="34" href="assets/agents/gemini-brand-spark.png"/>
+</g>
+<g class="scene-box scene-spots">
+  <path fill="#967976" d="M318 104h62v17h-4v6h-54v-6h-4z"/>
+  <path fill="#c6a18b" d="M318 104h62v2h-62zM318 106h2v13h-2z"/>
+  <path fill="#58454d" d="M378 106h2v15h-4v6h-54v-3h54z"/>
+  <path fill="#4a3840" d="M324 107h50v11h-50z"/>
+  <path fill="#211921" d="M326 108h46v8h-46zM321 110h2v2h-2zM375 110h2v2h-2z"/>
+  <path fill="#c6a18b" d="M326 117h46v1h-46z"/>
+  <path class="scene-cell" d="M325 109h5v6h-5z" fill="#aed2bc"/><path class="scene-cell" d="M334 109h5v6h-5z" fill="#d99b82"/><path class="scene-cell" d="M343 109h5v6h-5z" fill="#ddd3cc"/><path class="scene-cell" d="M352 109h5v6h-5z" fill="#bdb2df"/><path class="scene-cell" d="M361 109h5v6h-5z" fill="#eccb9c"/>
+  <path fill="#d2ae81" d="M330 121h4v4h-4zM337 121h4v4h-4zM344 121h4v4h-4zM351 121h4v4h-4zM358 121h4v4h-4zM365 121h4v4h-4z"/>
+  <path class="scene-spark" d="M344 84h9v2h-9zM347 81h3v8h-3z" fill="#ecd7bb" opacity="0"/>
+  <text x="349" y="149" text-anchor="middle" shape-rendering="auto">SHARED MEMORY</text>
+</g>
+</svg>
+<span class="scene-bubble" aria-hidden="true">What did we learn?</span>
+</div>
+<h1 id="hero-title" class="pixel-word">Cognitum</h1>
+<p class="hero-lines">You taught it once.<br><span>Cognitum keeps the lesson.</span></p>
+<p class="hero-desc">Shared memory for coding agents. Keep the lessons your team approves across Claude Code, Cursor, Codex and Gemini CLI.</p>
+<div class="hero-actions"><a class="button button-primary" href="signup.html">Try Cognitum free</a><a class="button button-quiet" href="#product">Explore the workspace</a></div>
+<p class="hero-caption">By LAM Lab <span aria-hidden="true">·</span> <a href="https://www.lamlab.ai/cognition/install">Setup and supported agents</a></p>
+</section>
+<section class="how wide" id="how" aria-labelledby="how-title">
+<div class="how-head" data-reveal><p class="how-kick">How it works</p><h2 id="how-title">Three steps.<br>No repeating yourself.</h2></div>
+<ol class="how-steps">
+  <li data-reveal><span class="how-n">01</span><h3>Correct once</h3><p>Tell your agent what it got wrong, the way you already do.</p><code>“Run the tests before you commit.”</code></li>
+  <li data-reveal><span class="how-n">02</span><h3>Approve the lesson</h3><p>It waits in your inbox. Nothing becomes a team rule until someone says yes.</p><code><i class="ok"></i>MEM-042 · Approved</code></li>
+  <li data-reveal><span class="how-n">03</span><h3>Every agent recalls it</h3><p>New session, different agent, same repository. It already knows.</p><code><i class="ok"></i>Codex recalled MEM-042</code></li>
+</ol>
+<div class="works" data-reveal><span>Works with</span><ul><li><img src="assets/agents/claude.svg" alt="" width="22" height="22">Claude Code</li><li><img src="assets/agents/cursor.svg" alt="" width="22" height="22">Cursor</li><li><img src="assets/agents/codex.svg" alt="" width="22" height="22">Codex</li><li><img src="assets/agents/gemini-brand-spark.png" alt="" width="22" height="22">Gemini CLI</li></ul></div>
+</section>
+<section class="product-section" id="product" aria-labelledby="product-title"><div class="wide">
+<div class="centered intro" data-reveal><h2 id="product-title" data-pixel-reveal>Somewhere to ask.<br>Something to check.</h2><p>Start with a question about a repository. Open the decision, skill or recall behind the answer.</p></div>
+<figure class="product-figure" data-reveal>
+<div class="preview-shell"><iframe id="preview-frame" title="Interactive Cognitum workspace preview" src="workspace.html?embed=1&amp;view=home" loading="lazy"></iframe><a id="open-preview" class="expand" href="workspace.html" aria-label="Open full-size workspace"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5H5v4m10-4h4v4M5 15v4h4m10-4v4h-4"/></svg></a></div>
+<div class="view-tabs" role="group" aria-label="Workspace previews"><button type="button" data-preview="home" aria-pressed="true">Home</button><button type="button" data-preview="conversation" aria-pressed="false">Conversation</button><button type="button" data-preview="memory" aria-pressed="false">Memory</button></div>
+<figcaption>INTERACTIVE WORKSPACE PROTOTYPE <span aria-hidden="true">·</span> SAMPLE RECORDS</figcaption>
+</figure>
+</div></section>
+
+<section class="interlude" id="memory" aria-labelledby="memory-title"><div class="centered story" data-reveal>
+<div class="story-copy">
+<h2 id="memory-title" data-pixel-reveal>Good work carries<br>into the next session.</h2>
+<p>You correct Claude Code once. Next time Codex is about to commit in that repository, it can recall the test rule without being told again.</p>
+</div>
+<div class="relay" aria-label="Example: a correction in Claude Code is recalled by Codex">
+<div class="relay-card"><div class="relay-top"><img src="assets/agents/claude.svg" alt="" width="18" height="18">Claude Code<span>Monday · session 1</span></div>
+<p class="rl rl-you"><b>You</b> Don&rsquo;t commit before <code>npm test</code> passes.</p>
+<p class="rl rl-ok">&#10003; Got it. Saving that as a rule for <code>web-app</code>.</p></div>
+<div class="relay-link"><span class="relay-line"></span><span class="relay-chip"><span class="interlude-bot cog-mascot cog-mascot--wave" aria-hidden="true"></span><span><small>Approved rule</small>Run tests before commit</span></span><span class="relay-line"></span></div>
+<div class="relay-card"><div class="relay-top"><img src="assets/agents/codex.svg" alt="" width="18" height="18">Codex<span>Thursday · session 7</span></div>
+<p class="rl rl-run"><span>$</span> git commit -m &quot;fix: header&quot;</p>
+<p class="rl rl-recall">&#8634; Recalled rule. Running <code>npm test</code> first&hellip; <b>24 passed</b></p></div>
+</div>
+</div></section>
+
+<section class="features wide" aria-labelledby="features-title">
+<div class="feature-intro" data-reveal><h2 id="features-title">An answer you can<br>go back and check.</h2><p>Keep the question, the decision and the activity that connects them.</p></div>
+<div class="feature-grid">
+<article class="feature" data-reveal><h3>Ask why Codex ran the tests.</h3><p>See what actually happened in the session and which saved rule the agent used.</p><div class="feature-preview"><iframe title="Example conversation and sources" src="workspace.html?embed=1&amp;view=conversation&amp;crop=1" loading="lazy"></iframe><a class="expand" href="workspace.html?view=conversation" aria-label="Read the full example conversation">⤢</a></div></article>
+<article class="feature" data-reveal><h3>Open the rule itself.</h3><p>Look up who approved it, what repository it belongs to and whether it needs a review.</p><div class="feature-preview"><iframe title="Example repository memory records" src="workspace.html?embed=1&amp;view=memory&amp;crop=1" loading="lazy"></iframe><a class="expand" href="workspace.html?view=memory" aria-label="Open repository memory">⤢</a></div></article>
+</div>
+</section>
+
+<section class="boundaries wide" aria-labelledby="control-title"><div class="centered intro" data-reveal><h2 id="control-title">Your project.<br>Your call.</h2><p>The assistant can explain what’s saved. It can’t turn a suggestion into a team rule on its own.</p></div>
+<dl class="boundary-list" data-reveal><div><dt>Approval first</dt><dd>A correction becomes reusable guidance only when someone approves it.</dd></div><div><dt>Repository scope</dt><dd>Ask a question inside the project you mean, not across unrelated repositories.</dd></div><div><dt>A record you can inspect</dt><dd>Open the original lesson and the event that shows when it was used.</dd></div></dl>
+</section>
+
+<section class="teaser wide" aria-labelledby="teaser-title">
+<div class="how-head teaser-head" data-reveal><p class="how-kick">Pricing</p><h2 id="teaser-title">Free to start.<br>Pay when it sticks.</h2><p>Try it on one repository. Upgrade when your agents stop repeating mistakes.</p></div>
+<div class="teaser-in" data-reveal>
+<ul class="teaser-plans">
+  <li><b>Free</b><span>$0</span><small>25 new skills a month</small></li>
+  <li class="is-pro"><b>Pro</b><span>$9.99<em>/mo</em></span><small>Unlimited · 14 days free</small></li>
+  <li><b>Teams</b><span>$199</span><small>Managed rollout, 5+ people</small></li>
+</ul>
+<a class="button button-quiet" href="pricing.html">See all plans</a>
+</div></section>
+<section class="faq wide" id="faq" aria-labelledby="faq-title"><div><h2 id="faq-title">A few practical<br>questions.</h2><p>Setting up? <a href="https://www.lamlab.ai/cognition/install">Read the guide</a>.</p></div><div class="faq-list">
+<details><summary>Which coding agents can I connect?</summary><p>Claude Code, Cursor, Codex and Gemini CLI. Follow the <a href="https://www.lamlab.ai/cognition/install">current setup guide</a> for your agent.</p></details>
+<details><summary>What does the installer change?</summary><p>It updates agent configuration and adds managed instructions. Depending on the agent it can also write local credentials, a proxy and an install receipt. Review the current guide before connecting.</p></details>
+<details><summary>Does every correction get saved?</summary><p>No. You review the proposed lesson and decide whether to approve it. You can also manage or remove individual lessons.</p></details>
+<details><summary>What does it cost?</summary><p>The current product has Free, Pro and Teams plans. <a href="pricing.html">Compare Free, Pro and Teams</a> for details.</p></details>
+<details><summary>Is Ask Cognitum live?</summary><p>Not in the live product. This is a separate, read-only workspace prototype with sample records.</p></details>
+</div></section>
+
+<section class="end" aria-labelledby="end-title"><div class="centered" data-reveal><img src="pocket-brain-idle.png" alt="" width="90" height="105" loading="lazy"><h2 id="end-title">Give your agents a memory <span class="nowrap">they can share.</span></h2><div class="end-actions"><a class="button button-primary" href="signup.html">Start free</a><a class="button button-quiet" href="https://www.lamlab.ai/cognition/install">Read the setup guide</a></div></div></section>
+</main>
+<footer><div class="wide foot-grid">
+<div class="foot-brand"><a class="brand" href="index.html"><img src="pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><p>Shared memory for coding agents. By LAM Lab.</p><a class="button button-primary foot-cta" href="signup.html">Start free</a></div>
+<div><h4>Product</h4><a href="index.html#how">How it works</a><a href="index.html#product">Workspace</a><a href="pricing.html">Pricing</a><a href="index.html#faq">FAQ</a></div>
+<div><h4>Developers</h4><a href="https://www.lamlab.ai/cognition/install">Install guide</a><a href="https://www.lamlab.ai/docs">Docs</a><a href="signup.html">Sign in</a></div>
+<div><h4>Company</h4><a href="https://www.lamlab.ai/lab">LAM Lab</a><a href="https://www.lamlab.ai/privacy">Privacy</a><a href="https://www.lamlab.ai/terms">Terms</a><a href="what-we-did.html">What we did</a></div>
+<div class="foot-base"><span>© 2026 LAM Lab · Design preview</span><button type="button" class="motion-control" id="motion-control" hidden>Pause motion</button></div>
+</div>
+<div class="foot-mark" aria-hidden="true"><span class="foot-word">Cognitum<span class="foot-lit">Cognitum</span></span><span class="foot-bot cog-mascot cog-mascot--wave"></span></div>
+</footer>
+</body></html>

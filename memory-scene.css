@@ -1,0 +1,16 @@
+.hero .memory-scene{width:min(520px,100%);height:auto;aspect-ratio:420/154;margin:0 auto -8px;isolation:isolate}
+.hero .memory-scene svg{width:100%;height:100%;display:block;overflow:visible}
+.memory-scene .scene-bot{image-rendering:pixelated}
+.memory-scene .scene-box{color:#d5b9a2}
+.memory-scene .scene-box text{font:600 10px var(--mono);letter-spacing:.1em;fill:#d7c0b2}
+.memory-scene .scene-bubble{position:absolute;top:3%;left:55%;white-space:nowrap;padding:5px 9px;border-radius:12px 12px 12px 3px;background:#f3e9de;color:#2d2429;font-size:clamp(.65rem,1.3vw,.78rem);font-weight:550;line-height:1.2}
+.memory-scene .scene-spots{shape-rendering:crispEdges}
+.motion-paused .hero .memory-scene{animation:none}
+@media(max-width:620px){.hero .memory-scene{max-width:380px;margin-bottom:1px}.memory-scene .scene-box text{font-size:12px;letter-spacing:0}}
+
+/* The mark is the silhouette. Eyes are a separate pixel layer so the logos stay intact. */
+.scene-agent-logo{pointer-events:none}
+.scene-eyes{transform-box:fill-box;transform-origin:center;animation:scene-blink 4.7s var(--eye-beat,0s) infinite}
+@keyframes scene-blink{0%,44%,49%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.25)}}
+.motion-paused .scene-eyes{animation:none}
+@media(prefers-reduced-motion:reduce){.scene-eyes{animation:none}}

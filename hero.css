@@ -1,0 +1,24 @@
+/* Hero v6: left-aligned (Linear/Vercel). Text column left, visual right, one shared left edge with the nav. */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);grid-template-areas:"badge scene" "title scene" "desc scene" "actions scene" "caption scene";
+  align-content:center;align-items:start;column-gap:clamp(24px,4vw,64px);text-align:left;min-height:min(820px,90svh);
+  width:min(1300px,calc(100% - clamp(40px,8vw,130px)));margin-inline:auto;padding:140px 0 80px}
+.hero-badge{grid-area:badge;justify-self:start;margin:0 0 22px}
+.hero-title{grid-area:title;max-width:none;margin:0;font-size:clamp(2.6rem,4.3vw,4.1rem);font-weight:500;line-height:1.05;letter-spacing:-.045em;color:var(--cream);text-wrap:balance}
+.hero-dim{color:#8f8189}
+.hero-desc{grid-area:desc;margin:20px 0 0;max-width:520px;font-size:1.12rem;line-height:1.55;color:#bfb2b8}
+.hero-actions{grid-area:actions;justify-content:flex-start;margin-top:28px;gap:12px}
+.hero-caption{grid-area:caption;justify-self:start;margin-top:20px;background:none;padding:0;color:#8f8189}
+.hero .hero-scene.memory-scene{grid-area:scene;align-self:center;justify-self:end;width:100%;max-width:480px;margin:0;scale:1.25;transform-origin:100% 50%}
+.hero-scene svg{width:100%;height:auto}
+@media(max-width:1100px){.hero-title{font-size:clamp(2.4rem,5vw,3.4rem)}}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;grid-template-areas:"scene" "badge" "title" "desc" "actions" "caption";padding:110px 0 60px;min-height:0}
+  .hero .hero-scene.memory-scene{justify-self:start;scale:1;max-width:400px;margin:0 0 30px}
+}
+@media(max-width:620px){.hero{width:calc(100% - 34px);padding-top:96px}.hero-title{font-size:clamp(2.1rem,9.4vw,2.7rem)}.hero-desc{font-size:1rem}.hero-actions{flex-wrap:wrap}}
+
+/* Buttons: one size everywhere, a bit larger (was 42px/14px) */
+.button,.site-header .nav-cta,.site-header.scrolled .nav-cta,.foot-cta,.end .button,.picker-cta,.plan-action{min-height:46px;padding:0 20px;font-size:.95rem;border-radius:10px}
+@media(max-width:620px){.button{min-height:44px;padding:0 16px;font-size:.9rem}}
+/* Hero block sits lower: fills the first screen and is optically centred below the nav */
+@media(min-width:901px){.hero{min-height:100svh;padding:clamp(150px,16vh,200px) 0 clamp(70px,9vh,110px)}}

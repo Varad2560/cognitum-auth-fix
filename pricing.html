@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="See the current Cognition Free, Pro and Teams plans in the Cognitum design preview.">
+  <meta name="theme-color" content="#211b21">
+  <title>Pricing · Cognitum by LAM Lab</title>
+  <link rel="icon" href="pocket-brain-mark.png">
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="pixel-motion-pocket.css">
+  <link rel="stylesheet" href="pricing.css">
+  <link rel="stylesheet" href="compare.css">
+  <link rel="stylesheet" href="picker.css">
+  <link rel="stylesheet" href="pocket-brain-motion.css">
+  <script defer src="pocket-brain-motion.js"></script>
+  <script defer src="picker.js"></script>
+  <script defer src="landing.js"></script>
+  <script defer src="pixel-motion.js"></script>
+<link rel="stylesheet" href="shared.css?v=4">
+  <link rel="stylesheet" href="polish.css?v=3">
+  <link rel="stylesheet" href="nav.css?v=3">
+  <link rel="stylesheet" href="hero.css?v=10">
+  <link rel="stylesheet" href="center.css?v=1">
+  <link rel="stylesheet" href="footer-fx.css?v=1"><script defer src="footer-fx.js?v=1"></script>
+  <script defer src="shared.js?v=4"></script>
+</head>
+<body class="pricing-page">
+  <canvas id="pixel-field" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="index.html" aria-label="Cognitum home"><img src="pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="index.html#product">Explore</a><a href="index.html#memory">Memory</a><a href="pricing.html" aria-current="page">Pricing</a><a href="index.html#faq">FAQ</a><a href="https://www.lamlab.ai/cognition/install">Docs</a></nav><a class="mobile-pricing" href="pricing.html">Pricing</a><a class="nav-signin" href="signup.html">Sign in</a><a class="button button-primary nav-cta" href="signup.html">Start free</a></div></div></header>
+  <main id="main" tabindex="-1">
+    <section class="pricing-hero wide" aria-labelledby="pricing-title">
+      <p class="pricing-kicker">Cognitum by LAM Lab <span aria-hidden="true">·</span> Pricing preview</p>
+      <h1 id="pricing-title">Start with one lesson.</h1>
+      <p class="pricing-deck">Save a correction once. See your coding agents recall it in a new session before you decide whether to upgrade.</p>
+    </section>
+    <section class="plans wide" aria-labelledby="plans-title">
+      <div class="plans-heading">
+        <h2 id="plans-title">Three ways to use Cognitum.</h2>
+        <p>These are the <a href="https://www.lamlab.ai/pricing">current Cognition plans</a> from LAM Lab. Cognitum is a design preview, not a new offer or checkout.</p>
+      </div>
+      <div class="picker" id="picker">
+        <aside class="picker-side">
+          <p class="picker-hello">Cognitum plans.<br><b>Pick how far your agents remember.</b></p>
+          <div class="picker-list" role="tablist" aria-label="Plans">
+            <p class="picker-group">Individuals</p>
+            <button role="tab" type="button" data-plan="free">Free <span>$0</span></button>
+            <button role="tab" type="button" data-plan="pro" aria-selected="true">Pro <span>$9.99</span></button>
+            <p class="picker-group">Teams</p>
+            <button role="tab" type="button" data-plan="teams">Teams <span>$199</span></button>
+          </div>
+          <a class="picker-all" href="#compare-title">Compare all plans →</a>
+        </aside>
+        <div class="picker-main" role="tabpanel" aria-live="polite">
+          <div class="picker-hero">
+            <div><p class="picker-kick" id="pkKick">Upgrade to</p><h3 id="pkName">Pro</h3><p class="picker-desc" id="pkDesc"></p></div>
+            <span class="cog-mascot cog-mascot--dashboard-wave picker-bot" aria-hidden="true"></span>
+          </div>
+          <table class="picker-table">
+            <thead><tr><th>Features</th><th>Free</th><th class="sel" id="pkCol">Pro</th></tr></thead>
+            <tbody id="pkRows"></tbody>
+          </table>
+          <div class="picker-bill" id="pkBill"></div>
+          <a class="button button-primary picker-cta" id="pkCta" href="signup.html?plan=pro">Start 14-day free trial</a>
+          <p class="picker-note" id="pkNote"></p>
+        </div>
+      </div>
+      <p class="plans-caption">Prices match the current Cognition plans. Teams billing is confirmed when you book.</p>
+    </section>
+    <section class="compare wide" aria-labelledby="compare-title">
+      <h2 id="compare-title">Compare plans.</h2>
+      <div class="compare-scroll"><table>
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="is-pro">Pro</th><th scope="col">Teams</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">New skills saved</th><td>25 a month</td><td class="is-pro">Unlimited</td><td>Unlimited</td></tr>
+          <tr><th scope="row">Recall in new sessions</th><td>Free, unlimited</td><td class="is-pro">Free, unlimited</td><td>Free, unlimited</td></tr>
+          <tr><th scope="row">Claude Code, Cursor, Codex, Gemini CLI</th><td>Yes</td><td class="is-pro">Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">People sharing memory</th><td>Just you</td><td class="is-pro">Up to 5</td><td>5 or more</td></tr>
+          <tr><th scope="row">Approval before a lesson is shared</th><td>Yes</td><td class="is-pro">Yes</td><td>Team roles and controls</td></tr>
+          <tr><th scope="row">Decision-pattern modeling</th><td>No</td><td class="is-pro">Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Setup</th><td>Self-guided</td><td class="is-pro">Self-guided</td><td>Managed pilot and onboarding</td></tr>
+          <tr><th scope="row">Price</th><td>$0</td><td class="is-pro">$9.99/mo after 14 days</td><td>$199 flat fee</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="pricing-notes wide" aria-labelledby="pricing-notes-title">
+      <div><h2 id="pricing-notes-title">A few details.</h2><p>Just looking? <a href="workspace.html">Try the sample workspace</a> without changing a subscription.</p></div>
+      <div class="pricing-answers">
+        <details><summary>Does recalling a lesson use my allowance?</summary><p>No. The Free plan limits how many new lessons you save each month. Recalling saved lessons stays free.</p></details>
+        <details><summary>Which coding agents work with it?</summary><p>Claude Code, Cursor, Codex and Gemini CLI. Use the <a href="https://www.lamlab.ai/cognition/install">live installation guide</a> for your agent.</p></details>
+        <details><summary>Does this preview sign me up for anything?</summary><p>No. It uses sample records and does not change your account or start a trial. The plan buttons take you to the current product.</p></details>
+      <details><summary>What happens when I hit 25 skills on Free?</summary><p>Your saved skills keep working and recall stays free. You just can't save new ones until next month, or until you move to Pro.</p></details>
+        <details><summary>Can I cancel the Pro trial?</summary><p>Yes. Cancel any time in the 14 days and you won't be charged. You drop back to Free and keep what you saved.</p></details>
+        <details><summary>Who sees my team's lessons?</summary><p>Only people you invite. A correction becomes shared guidance only after someone approves it, and it stays inside its repository.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wide foot-grid">
+<div class="foot-brand"><a class="brand" href="index.html"><img src="pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><p>Shared memory for coding agents. By LAM Lab.</p><a class="button button-primary foot-cta" href="signup.html">Start free</a></div>
+<div><h4>Product</h4><a href="index.html#how">How it works</a><a href="index.html#product">Workspace</a><a href="pricing.html">Pricing</a><a href="index.html#faq">FAQ</a></div>
+<div><h4>Developers</h4><a href="https://www.lamlab.ai/cognition/install">Install guide</a><a href="https://www.lamlab.ai/docs">Docs</a><a href="signup.html">Sign in</a></div>
+<div><h4>Company</h4><a href="https://www.lamlab.ai/lab">LAM Lab</a><a href="https://www.lamlab.ai/privacy">Privacy</a><a href="https://www.lamlab.ai/terms">Terms</a><a href="what-we-did.html">What we did</a></div>
+<div class="foot-base"><span>© 2026 LAM Lab · Design preview</span><button type="button" class="motion-control" id="motion-control" hidden>Pause motion</button></div>
+</div>
+<div class="foot-mark" aria-hidden="true"><span class="foot-word">Cognitum<span class="foot-lit">Cognitum</span></span><span class="foot-bot cog-mascot cog-mascot--wave"></span></div>
+</footer>
+</body>
+</html>

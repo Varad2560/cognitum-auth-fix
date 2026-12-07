@@ -1,0 +1,42 @@
+/* Spacing scale (8px base): tight inside a group, loose between groups.
+   8 · 16 · 24 · 40 · 64 */
+.hero-badge{margin-bottom:24px!important}
+.hero-desc{margin-top:16px!important}
+.hero-actions{margin-top:40px!important}
+.hero-caption{margin-top:16px!important}
+
+/* Section 2: copy left, relay right */
+.story{display:grid;grid-template-columns:1fr minmax(0,500px);gap:64px;align-items:center}
+.story-copy h2{margin:0}
+.interlude .story-copy p{margin-top:16px}
+.relay{display:grid;gap:0}
+.relay-card{background:#1d171c;border:1px solid #3a3038;border-radius:14px;padding:16px 18px;box-shadow:0 20px 40px #0c080b80}
+.relay-top{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:600;color:#f3e9e2;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid #2f272e}
+.relay-top span{margin-left:auto;font-weight:400;color:#8f8189;font-size:.78rem}
+.relay .rl{margin:0;font-size:.88rem;line-height:1.5;color:#ded3d1;max-width:none}
+.relay .rl+.rl{margin-top:8px}
+.rl b{color:#f3e9e2;margin-right:6px}
+.rl code{font-family:ui-monospace,Consolas,monospace;font-size:.82em;background:#2b2329;padding:1px 6px;border-radius:5px}
+.rl-ok{color:#b9a9b3!important}
+.rl-run{font-family:ui-monospace,Consolas,monospace;font-size:.82rem!important}
+.rl-run span{color:#8f8189;margin-right:6px}
+.rl-recall{color:#cdb6ff!important}
+.rl-recall b{color:#9be3b0;margin:0 0 0 4px}
+.relay-link{display:grid;justify-items:start;padding-left:40px}
+.relay-line{width:2px;height:24px;background:repeating-linear-gradient(#9b7cf0 0 4px,transparent 4px 8px);background-size:2px 8px;animation:relay-flow 1s linear infinite}
+@keyframes relay-flow{to{background-position:0 8px}}
+.relay-chip{display:flex;align-items:center;gap:12px;margin-left:-28px;padding:8px 16px 8px 8px;border-radius:12px;background:linear-gradient(135deg,#6d4fd8,#a26ee8);color:#fff;font-weight:600;font-size:.9rem;box-shadow:0 12px 30px #6d4fd855}
+.relay-chip small{display:block;font-weight:500;font-size:.7rem;opacity:.8}
+.interlude .relay-chip .interlude-bot.cog-mascot{--mascot-width:44px;width:44px;margin:0;filter:none}
+@media(max-width:900px){.story{grid-template-columns:1fr;gap:40px}}
+.interlude .story-copy h2{font-size:clamp(2.6rem,4.3vw,4.1rem);line-height:1.02;letter-spacing:-.045em}
+/* Swap: relay on the left, copy on the right (desktop only) */
+@media(min-width:901px){.story{grid-template-columns:minmax(0,500px) 1fr}.story .relay{order:-1}}
+/* Copy hugs the right edge, right-aligned; even section padding */
+@media(min-width:901px){
+.interlude{padding-block:120px}
+.story{grid-template-columns:minmax(0,560px) 1fr;gap:64px}
+.story-copy{text-align:right;justify-self:end}
+.interlude .story-copy p{margin-left:auto;margin-right:0}
+}
+@media(min-width:901px){.interlude{padding-top:80px}}

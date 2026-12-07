@@ -1,0 +1,62 @@
+/* Shared planted wave. Marketing plays once; the dashboard waves periodically. */
+.cog-mascot {
+  display:inline-block;
+  flex:none;
+  width:var(--mascot-width,110px);
+  aspect-ratio:242 / 274;
+  vertical-align:middle;
+  background: url("pocket-brain-idle.png") center / 100% 100% no-repeat;
+  image-rendering:pixelated;
+}
+.cog-mascot.cog-mascot--playing {
+  background-image:url("pocket-brain-wave.png");
+  background-size:1200% 200%;
+  background-position:0 0;
+  animation:cog-mascot-cells 2.4s steps(1,end) 1;
+}
+.cog-mascot--dashboard-wave{border:0;padding:0;color:inherit;position:relative}
+.cog-mascot--dashboard-wave.cog-mascot--playing{
+  animation:cog-mascot-dashboard-wave 6.8s steps(1,end) infinite;
+}
+/* Use only the first sprite row: shoulders, body and feet stay fixed. */
+@keyframes cog-mascot-dashboard-wave{
+  0% {background-position-x:0}
+  11% {background-position-x:9.0909%}
+  16% {background-position-x:18.1818%}
+  21% {background-position-x:27.2727%}
+  25% {background-position-x:36.3636%}
+  29% {background-position-x:45.4545%}
+  33% {background-position-x:54.5455%}
+  37% {background-position-x:63.6363%}
+  41% {background-position-x:72.7272%}
+  45% {background-position-x:81.8181%}
+  49%, 100% {background-position-x:90.909%}
+}
+@keyframes cog-mascot-cells {
+  0% {background-position-x:0}
+  8.333% {background-position-x:9.0909%}
+  16.666% {background-position-x:18.1818%}
+  25% {background-position-x:27.2727%}
+  33.333% {background-position-x:36.3636%}
+  41.666% {background-position-x:45.4545%}
+  50% {background-position-x:54.5455%}
+  58.333% {background-position-x:63.6363%}
+  66.666% {background-position-x:72.7272%}
+  75% {background-position-x:81.8181%}
+  83.333% {background-position-x:90.909%}
+  91.666%,100% {background-position-x:100%}
+}
+@media (prefers-reduced-motion:reduce) {
+  .cog-mascot.cog-mascot--playing{
+    background-image:url("pocket-brain-idle.png");
+    background-size:100% 100%;
+    background-position:center;
+    animation:none;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){.cog-mascot--dashboard-wave{cursor:default}}
+
+/* Keep the larger character from the approved Ask preview. */
+.badge .cog-mascot{--mascot-width:104px}
+@media(max-width:620px){.badge .cog-mascot{--mascot-width:88px}}

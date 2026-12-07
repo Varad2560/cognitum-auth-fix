@@ -1,0 +1,28 @@
+/* Shared across all pages: mobile menu. Uses the demo's tokens from landing.css. */
+.menu-toggle{display:none;width:38px;height:38px;border-radius:10px;border:1px solid #60515d;background:#1b171d;color:#fff;place-items:center}
+.menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{display:block;width:15px;height:1.5px;background:currentColor;position:relative;transition:transform .2s}
+.menu-toggle span::before,.menu-toggle span::after{content:"";position:absolute;left:0}
+.menu-toggle span::before{top:-5px}.menu-toggle span::after{top:5px}
+.menu-open .menu-toggle span{background:transparent}
+.menu-open .menu-toggle span::before{top:0;transform:rotate(45deg)}
+.menu-open .menu-toggle span::after{top:0;transform:rotate(-45deg)}
+.site-header .menu-sheet{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+@media(max-width:660px){
+  .menu-toggle{display:grid}
+  .mobile-pricing{display:none!important}
+  .site-header nav{display:none!important}
+  .site-header .menu-sheet{pointer-events:auto;position:fixed;inset:66px 11px auto;z-index:13;padding:8px;border:1px solid #554951;border-radius:16px;background:#1a161bf7;backdrop-filter:blur(16px);box-shadow:0 18px 40px #0e090f88}
+  .menu-open .site-header .menu-sheet{display:grid}
+  .menu-sheet a{padding:14px 12px;border-bottom:1px solid #392e39;color:#dcd2d3;font-weight:500}
+  .menu-sheet a:last-of-type{border-bottom:0}
+  .menu-sheet a[aria-current]{color:var(--cream)}
+  .menu-sheet .button{margin-top:8px;border-bottom:0;color:#201820}
+}
+
+/* Page-to-page transition: nav and background stay; only the page content fades and lifts (see shared.js) */
+html.pt-ready main,html.pt-ready footer{animation:pt-in .38s cubic-bezier(.2,.8,.2,1) both}
+html.pt-leaving main,html.pt-leaving footer{opacity:0;transform:translateY(-6px);transition:opacity .16s ease-in,transform .16s ease-in}
+@keyframes pt-in{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){html.pt-ready main,html.pt-ready footer{animation:none}html.pt-leaving main,html.pt-leaving footer{transition:none}}

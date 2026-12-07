@@ -1,0 +1,45 @@
+/* v3 nav: one clean floating bar (21st.dev pattern). Same shape at the top and when scrolled. */
+.site-header{inset:14px 0 auto}
+.site-header .nav-inner,.site-header.scrolled .nav-inner,
+.pricing-page .site-header .nav-inner,.pricing-page .site-header.scrolled .nav-inner{
+  position:relative;width:min(1120px,calc(100% - 32px));min-height:60px;margin-inline:auto;padding:0 8px 0 18px;
+  border:1px solid #3e333c;border-radius:16px;background:rgba(26,22,27,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:none;transition:background-color .25s,border-color .25s,box-shadow .25s}
+.site-header.scrolled .nav-inner,.pricing-page .site-header.scrolled .nav-inner{background:rgba(24,20,25,.9);border-color:#4b3e48;box-shadow:0 12px 30px #0e090f66}
+.site-header .brand,.site-header:not(.scrolled) .brand{min-height:0;padding:0;border:0;background:none;font-size:1.15rem;gap:8px}
+.site-header .brand img{width:22px;height:25px}
+.site-header nav,.site-header.scrolled nav,.pricing-page .site-header nav{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:4px;min-height:0;padding:0;border:0;background:none}
+.site-header nav a,.pricing-page .site-header nav a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:9px;color:#bfb2b8;font-size:.86rem;font-weight:500;text-decoration:none!important;transition:color .15s,background .15s}
+.site-header nav a:hover{color:#fff;background:#2a222b}
+.site-header nav a[aria-current],.pricing-page .site-header nav [aria-current=page]{color:var(--cream);background:#2a222b}
+.nav-right{gap:6px}
+.nav-signin{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:9px;color:#dcd2d3;font-size:.86rem;font-weight:500}
+.nav-signin:hover{color:#fff;background:#2a222b}
+.site-header .nav-cta,.site-header.scrolled .nav-cta{min-height:40px;padding:0 16px;border-radius:10px;font-size:.84rem}
+@media(max-width:900px){.site-header nav a{padding:0 8px}}
+@media(max-width:660px){
+  .site-header{inset:10px 0 auto}
+  .site-header .nav-inner,.site-header.scrolled .nav-inner,.pricing-page .site-header .nav-inner,.pricing-page .site-header.scrolled .nav-inner{width:calc(100% - 20px);min-height:54px;padding:0 6px 0 14px;border-radius:14px}
+  .nav-signin{display:none}
+  .site-header .nav-cta{min-height:36px;padding:0 12px}
+  .menu-toggle{width:36px;height:36px;border-radius:9px;border-color:#4b3e48;background:transparent}
+  .site-header .menu-sheet{inset:72px 10px auto;border-radius:14px}
+}
+
+/* Alignment pass: nav uses the exact same width as the content column (.wide) */
+.site-header .nav-inner,.site-header.scrolled .nav-inner,
+.pricing-page .site-header .nav-inner,.pricing-page .site-header.scrolled .nav-inner{width:min(1300px,calc(100% - clamp(40px,8vw,130px)))}
+@media(max-width:620px){
+  .site-header .nav-inner,.site-header.scrolled .nav-inner,.pricing-page .site-header .nav-inner,.pricing-page .site-header.scrolled .nav-inner{width:calc(100% - 34px)}
+}
+/* FAQ had extra 28px side padding, so it sat off the shared column */
+.faq{padding-inline:0}
+/* Centre section headings that were left-aligned */
+.how-head,.feature-intro{text-align:center}
+.feature-intro p{margin-inline:auto}
+
+/* One button style everywhere (same as the nav "Start free"): 42px tall, 10px corners */
+.button,.site-header .nav-cta,.site-header.scrolled .nav-cta,.foot-cta,.end .button,.picker-cta,.plan-action{
+  min-height:42px;padding:0 18px;border-radius:10px;font-size:.88rem;font-weight:550;line-height:1}
+@media(max-width:620px){.button,.site-header .nav-cta{min-height:40px;padding:0 14px;font-size:.84rem}}

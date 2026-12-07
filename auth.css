@@ -1,0 +1,60 @@
+/* Signup v4: Rankshaft v11 pattern. Floating form card left, rotating art panel right. No site nav/footer on this page. */
+body[data-auth] .site-header,body[data-auth]>footer,body[data-auth] .menu-sheet{display:none!important}
+body[data-auth]{background:#0f0c0f}
+.auth{display:grid;grid-template-columns:minmax(380px,560px) 1fr;gap:12px;min-height:100svh;padding:16px;box-sizing:border-box;width:auto;max-width:none;margin:0}
+.auth-card{display:flex;flex-direction:column;background:#1b161b;border:1px solid #2e262d;border-radius:24px;padding:40px 48px}
+.auth-head{display:flex;align-items:center;justify-content:space-between}
+.auth-head .brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:1.1rem;color:#fff;text-decoration:none;padding:0;background:none;border:0}
+.auth-toggle{display:flex;padding:4px;border-radius:999px;background:#140f14;border:1px solid #2e262d}
+.auth-toggle button{all:unset;cursor:pointer;padding:8px 18px;border-radius:999px;font-size:.85rem;font-weight:500;color:#8f8189}
+.auth-toggle button[aria-selected=true]{background:#2f262e;color:#fff}
+.auth-toggle button:focus-visible{outline:2px solid #b996ff}
+.auth-body{flex:1;display:flex;align-items:center;justify-content:center;padding:40px 0}
+.auth-body .signup-card{all:unset;display:block;width:100%;max-width:380px}
+.auth-body .signup-card h2{margin:0;font-size:clamp(2rem,2.6vw,2.5rem);font-weight:500;letter-spacing:-.04em;line-height:1.05;color:var(--cream,#f3e9e2)}
+.auth-body .signup-sub{margin:12px 0 0;color:#a99aa3;line-height:1.5}
+.auth-body .signup-pet{display:none}
+.auth-body .signup-plan{margin:0 0 16px}
+.auth-body .oauth{display:grid;gap:12px;margin-top:32px}
+.auth-body .oauth .button,.auth-body form .button,.auth-body #inbox .button,.auth-body #done .button{width:100%;justify-content:center}
+.auth-body .signup-or{margin:24px 0}
+.auth-body form{display:grid;gap:8px}
+.auth-legal{margin:0;text-align:center;font-size:.78rem;color:#6f6369}
+.auth-legal a{color:#a99aa3}
+
+/* Art panel v2: glass lesson cards in perspective + the real bot on top */
+.auth-art{position:relative;overflow:hidden;border-radius:24px;background:#3a1fc9;isolation:isolate;display:grid;place-items:center}
+.art-bg{position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1s ease}
+.auth-art[data-on="0"] .art-bg[data-k="0"],.auth-art[data-on="1"] .art-bg[data-k="1"],.auth-art[data-on="2"] .art-bg[data-k="2"],.auth-art[data-on="3"] .art-bg[data-k="3"]{opacity:1}
+.art-bg[data-k="0"]{background:radial-gradient(55% 45% at 68% 32%,#b58cff 0,transparent 62%),radial-gradient(70% 60% at 15% 95%,#20095e 0,transparent 70%),#4524d4}
+.art-bg[data-k="1"]{background:radial-gradient(50% 45% at 30% 30%,#ff9ad5 0,transparent 60%),radial-gradient(70% 70% at 85% 85%,#2e1170 0,transparent 70%),#6a2ed6}
+.art-bg[data-k="2"]{background:radial-gradient(55% 45% at 75% 70%,#7fe0ff 0,transparent 55%),radial-gradient(60% 60% at 20% 15%,#160a4d 0,transparent 70%),#3328c9}
+.art-bg[data-k="3"]{background:radial-gradient(55% 45% at 50% 22%,#ffd3a6 0,transparent 55%),radial-gradient(80% 60% at 50% 100%,#22104a 0,transparent 70%),#5528cf}
+.auth-art::after{content:"";position:absolute;inset:auto 0 0;height:40%;z-index:-1;background:linear-gradient(transparent,#0d0820d9)}
+/* fine grain so the gradient feels printed, not flat */
+.auth-art::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;mix-blend-mode:overlay;background:radial-gradient(#fff 0.6px,transparent 0.8px) 0 0/4px 4px}
+
+.art-scene{position:relative;width:min(78%,460px);translate:0 -6%;perspective:1100px;display:grid;gap:14px}
+.art-pet{position:absolute;z-index:3;width:112px;right:-6px;top:-96px;image-rendering:pixelated;filter:drop-shadow(0 18px 22px #0007);animation:art-float 5s ease-in-out infinite}
+@keyframes art-float{50%{translate:0 -10px}}
+.art-card{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:18px;color:#fff;
+  background:linear-gradient(135deg,#ffffff2e,#ffffff0d);border:1px solid #ffffff40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 30px 60px #12063a66, inset 0 1px 0 #ffffff55;transform:rotateX(14deg) rotateZ(-4deg);transform-origin:50% 100%;
+  opacity:.55;scale:.94;transition:opacity .6s,scale .6s cubic-bezier(.2,.8,.2,1),translate .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.art-card:nth-of-type(1){translate:-18px 0}.art-card:nth-of-type(2){translate:10px 0}.art-card:nth-of-type(3){translate:-6px 0}
+.art-card img{width:36px;height:36px;padding:9px;border-radius:12px;background:#0c0620aa;flex:none}
+.art-card b{display:block;font-weight:600;font-size:1rem;letter-spacing:-.01em}
+.art-card small{display:block;margin-top:3px;font-size:.78rem;color:#e6dcffcc}
+.art-card div{flex:1}
+.art-card i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:#ffffff26;color:#fff}
+.auth-art[data-on="0"] .art-card[data-c="0"],.auth-art[data-on="1"] .art-card[data-c="1"],.auth-art[data-on="2"] .art-card[data-c="2"],.auth-art[data-on="3"] .art-card{opacity:1;scale:1;box-shadow:0 34px 70px #12063a88, inset 0 1px 0 #ffffff77,0 0 0 1px #ffffff55}
+.auth-art[data-on="0"] .art-card[data-c="0"] i,.auth-art[data-on="1"] .art-card[data-c="1"] i,.auth-art[data-on="2"] .art-card[data-c="2"] i,.auth-art[data-on="3"] .art-card i{background:#9be3b0;color:#0d2a17}
+
+.art-cap{position:absolute;left:40px;bottom:40px;margin:0;font-size:clamp(1.6rem,2.3vw,2.2rem);line-height:1.1;font-weight:500;letter-spacing:-.03em;color:#fff;transition:opacity .35s}
+.art-cap.is-out{opacity:0}
+.art-dots{position:absolute;right:40px;bottom:48px;display:flex;gap:6px}
+.art-dots button{all:unset;cursor:pointer;width:6px;height:6px;border-radius:6px;background:#ffffff66;transition:width .3s,background .3s}
+.art-dots button.is-on{width:22px;background:#fff}
+.art-dots button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:900px){.auth{grid-template-columns:1fr;padding:12px}.auth-art{display:none}.auth-card{padding:28px 22px;min-height:calc(100svh - 24px);box-sizing:border-box}}
+@media(prefers-reduced-motion:reduce){.art-pet{animation:none}.art-card,.art-bg,.art-cap{transition:none}}

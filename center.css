@@ -1,0 +1,20 @@
+/* Site-wide centre alignment (v4): matches Jack's centred hero. Every section head is centred on the page axis. */
+.how-head,.feature-intro,.intro,.centered,.pricing-hero,.end{text-align:center}
+.how-head,.feature-intro,.intro{margin-inline:auto}
+.how-head p,.intro p,.feature-intro p,.interlude p,.boundaries .intro p,.end p,.pricing-hero p{margin-left:auto;margin-right:auto}
+.interlude>.centered,.end>.centered{width:min(1300px,calc(100% - clamp(40px,8vw,130px)));margin-inline:auto}
+.interlude,.end{padding-inline:0}
+.end img{margin-inline:auto}
+.view-tabs{margin-inline:auto;justify-content:center}
+.product-figure figcaption{text-align:center}
+.end-actions{justify-content:center}
+.works{justify-content:center}
+.pricing-hero{width:min(1300px,calc(100% - clamp(40px,8vw,130px)));margin-inline:auto}
+.pricing-hero .pricing-kicker{justify-content:center}
+@media(max-width:620px){.interlude>.centered,.end>.centered,.pricing-hero{width:calc(100% - 34px)}}
+/* Section 2: copy centred above the relay, relay centred under it */
+.story{display:flex!important;flex-direction:column;align-items:center;gap:48px}
+.story .relay{order:1!important;width:min(560px,100%)}
+.story-copy{text-align:center!important;justify-self:auto}
+.interlude .story-copy p{margin-left:auto!important;margin-right:auto!important;max-width:560px}
+.relay{text-align:left}

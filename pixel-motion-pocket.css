@@ -1,0 +1,22 @@
+/* Canvas is purely decorative: it never takes over scroll, taps, or focus. */
+#pixel-field{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;display:block}
+main,footer{position:relative;z-index:1}
+[data-pixel-reveal]{position:relative}
+[data-pixel-reveal].pixel-playing{color:transparent}
+.pixel-heading-surface{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+#motion-control{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#motion-control:hover{text-decoration:underline;text-underline-offset:3px}
+.interlude .interlude-bot.cog-mascot{--mascot-width:140px;display:block;width:140px;height:auto}
+@media(max-width:620px){.interlude .interlude-bot.cog-mascot{--mascot-width:104px;width:104px}}
+@media(prefers-reduced-motion:reduce){.pixel-heading-surface{display:none!important}[data-pixel-reveal].pixel-playing{color:inherit}}
+.motion-paused .cog-mascot.cog-mascot--playing{background-image:url("pocket-brain-idle.png");background-size:100% 100%;background-position:center;animation:none}
+.motion-paused .will-reveal [data-reveal],.motion-paused.will-reveal [data-reveal]{opacity:1;transform:none;transition:none}
+
+/* Dotted ribbons give the field visible contours; small canvas pixels fill the gaps. */
+.wave-mesh{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.wave-train{fill:none;stroke:#d6afc8;stroke-width:2;stroke-dasharray:1.75 9.25;opacity:.29;animation:mesh-drift 9s linear infinite,mesh-breathe 7s ease-in-out infinite alternate}
+.wave-train--bottom{stroke:#d2a6b0;animation-direction:reverse,alternate-reverse;animation-delay:-2.3s}
+@keyframes mesh-drift{to{stroke-dashoffset:-66}}
+@keyframes mesh-breathe{from{transform:translateY(-13px);opacity:.21}to{transform:translateY(13px);opacity:.38}}
+.motion-paused .wave-train{animation:none}
+@media(prefers-reduced-motion:reduce){.wave-train{animation:none}}
