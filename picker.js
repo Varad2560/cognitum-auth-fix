@@ -6,10 +6,10 @@
   const FREE = ['25', 'Free', 'Just you', 'No', 'Self-guided'];
   const PLANS = {
     free: { kick: 'Start with', name: 'Free', desc: 'Try shared memory with your own coding agents.',
-      vals: FREE, cta: ['Start free', 'signup.html?plan=free'],
+      vals: FREE, cta: ['Start free', 'https://www.lamlab.ai/start?intent=personal'],
       bill: [['Forever', '$0', '', 'No card needed']], note: 'Recall never counts toward your 25 skills.' },
     pro: { kick: 'Upgrade to', name: 'Pro', desc: 'Save lessons beyond the monthly cap and share with a few people.',
-      vals: ['Unlimited', 'Free', 'Up to 5', 'Yes', 'Self-guided'], cta: ['Start 14-day free trial', 'signup.html?plan=pro'],
+      vals: ['Unlimited', 'Free', 'Up to 5', 'Yes', 'Self-guided'], cta: ['Start 14-day free trial', 'https://www.lamlab.ai/start?intent=personal'],
       bill: [['Monthly', '$9.99', '/mo', '14 days free']], note: 'Cancel anytime in the trial and you won’t be charged.' },
     teams: { kick: 'Roll out', name: 'Teams', desc: 'Shared memory across people and agents, with a managed rollout.',
       vals: ['Unlimited', 'Free', '5 or more', 'Yes', 'Managed pilot'], cta: ['Book a managed pilot', 'https://calendly.com/josephayinde64/new-meeting'],

@@ -5,7 +5,7 @@
   const here = location.pathname.split('/').pop() || 'index.html';
   const links = [
     ['index.html#product', 'Explore'], ['index.html#memory', 'Memory'], ['pricing.html', 'Pricing'],
-    ['index.html#faq', 'FAQ'], ['https://www.lamlab.ai/cognition/install', 'Docs'], ['signup.html', 'Sign in'],
+    ['index.html#faq', 'FAQ'], ['https://www.lamlab.ai/cognition/install', 'Docs'], ['https://www.lamlab.ai/sign-in', 'Sign in'],
   ];
   const btn = document.createElement('button');
   btn.className = 'menu-toggle'; btn.type = 'button';
@@ -16,7 +16,7 @@
   const sheet = document.createElement('div');
   sheet.className = 'menu-sheet'; sheet.setAttribute('role', 'navigation'); sheet.setAttribute('aria-label', 'Mobile');
   sheet.innerHTML = links.map(([h, t]) => `<a href="${h}"${h === here ? ' aria-current="page"' : ''}>${t}</a>`).join('') +
-    '<a class="button button-primary" href="signup.html">Start free</a>';
+    '<a class="button button-primary" href="https://www.lamlab.ai/start?intent=personal">Start free</a>';
   document.querySelector('.site-header').appendChild(sheet);
 
   const set = (open) => { document.body.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); };

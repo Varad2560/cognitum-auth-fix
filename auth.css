@@ -58,3 +58,8 @@ body[data-auth]{background:#0f0c0f}
 .art-dots button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:900px){.auth{grid-template-columns:1fr;padding:12px}.auth-art{display:none}.auth-card{padding:28px 22px;min-height:calc(100svh - 24px);box-sizing:border-box}}
 @media(prefers-reduced-motion:reduce){.art-pet{animation:none}.art-card,.art-bg,.art-cap{transition:none}}
+
+/* Design-preview label (signup is a mock-up; live accounts live on lamlab.ai) */
+.auth-preview{margin:24px 0 0;padding:10px 14px;border-radius:12px;border:1px dashed #6d4fd8;background:#6d4fd81a;color:#cdbbe8;font-size:.82rem;line-height:1.45}
+.auth-preview b{color:#fff;font-weight:600}
+.auth-preview a{color:#cdb6ff}
