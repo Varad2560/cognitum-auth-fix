@@ -4,8 +4,8 @@
   if (!right) return;
   const here = location.pathname.split('/').pop() || 'index.html';
   const links = [
-    ['index.html#product', 'Explore'], ['index.html#memory', 'Memory'], ['pricing.html', 'Pricing'],
-    ['index.html#faq', 'FAQ'], ['https://www.lamlab.ai/cognition/install', 'Docs'], ['https://www.lamlab.ai/sign-in', 'Sign in'],
+    ['index.html', 'Home'], ['pricing.html', 'Pricing'],
+    ['docs.html', 'Docs'], ['science.html', 'Science'], ['https://www.lamlab.ai/sign-in', 'Sign in'],
   ];
   const btn = document.createElement('button');
   btn.className = 'menu-toggle'; btn.type = 'button';

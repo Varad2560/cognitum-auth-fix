@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Generate a scoped key, run one install command, and your coding agent is wired to the shared brain. Works in Claude Code, Codex, Cursor, and Gemini. This walks the whole flow and the three things that trip people up.">
+  <meta name="theme-color" content="#211b21">
+  <title>Set up Cognition in two minutes · Cognitum by LAM Lab</title>
+  <link rel="icon" href="pocket-brain-mark.png">
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="pocket-brain-motion.css">
+  <link rel="stylesheet" href="shared.css?v=4">
+  <link rel="stylesheet" href="polish.css?v=3">
+  <link rel="stylesheet" href="nav.css?v=3">
+  <link rel="stylesheet" href="footer-fx.css?v=1">
+  <link rel="stylesheet" href="pixel-motion-pocket.css">
+  <link rel="stylesheet" href="devplat.css?v=4">
+  <script defer src="pixel-motion.js"></script>
+  <script defer src="pocket-brain-motion.js"></script>
+  <script defer src="footer-fx.js?v=3"></script>
+  <script defer src="shared.js?v=4"></script>
+  <script defer src="docs-data.js?v=1"></script>
+  <script defer src="devplat.js?v=1"></script>
+</head>
+<body class="dp-page" data-doc="set-up-in-two-minutes">
+  <canvas id="pixel-field" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="index.html" aria-label="Cognitum home"><img src="pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="docs.html" aria-current="page">Docs</a><a href="science.html">Science</a></nav><a class="nav-signin" href="https://www.lamlab.ai/sign-in">Sign in</a><a class="button button-primary nav-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div></div></header>
+  <main id="main" tabindex="-1">
+
+    <div class="wide dp-layout">
+      <aside class="dp-side" id="dp-side" aria-label="Docs"></aside>
+      <article class="dp-article">
+        <nav class="dp-crumb" aria-label="Breadcrumb"><a href="docs.html">docs</a> / get started</nav>
+        <span class="dp-meta">Everyone · 6 min read</span>
+        <h1>Set up Cognition in two minutes</h1>
+        <p class="dp-lede">Generate a scoped key, run one install command, and your coding agent is wired to the shared brain. Works in Claude Code, Codex, Cursor, and Gemini. This walks the whole flow and the three things that trip people up.</p>
+        <p>Cognition installs once and then runs in the background. There is no dashboard to babysit, no daily ritual, no separate app to keep open. You spend two minutes wiring it into the coding agent you already use, and from then on it loads your team&#x27;s judgment at the start of meaningful work and quietly gets out of the way the rest of the time.</p><p>The installer registers Cognition as an MCP server and writes local instructions that load the latest hosted behavior at session start. In Claude Code and Codex, it also sets up native copies of your skills and team skills you have approved. They refresh at session start and after compaction. Before some actions, such as opening a pull request or rendering a PDF, a local check can point out a matching skill once.</p><h2 id="before-you-start">Before you start</h2><p>You need exactly two things: a coding agent that speaks MCP (Claude Code, Codex, Cursor, or Gemini), and a terminal you can paste one line into. You do not need Docker, a database, an API server, or a credit card to start. If you can run a curl command, you can finish this page.</p><h2 id="1-generate-a-scoped-key">1. Generate a scoped key</h2><p>Go to /start to create a personal install key. Already have one? Choose Already have a key? Continue with it, then Resume with existing key to reconnect the same workspace. If setup finds an existing key, continue there instead of starting a new workspace. If setup offers a new key for that workspace and you choose it, your old key keeps working.</p><div class="dp-callout note"><b>Note</b><p>A personal install key (cog_me_*) can belong to a solo or team workspace. Use your own key for the intended workspace. Team skills are available according to sharing and approval, not the key prefix. Never use or share the owner recovery key for setup.</p></div><div class="dp-callout warn"><b>Heads up</b><p>Treat the key like a password, because it is one. Do not paste it into a shared chat, a committed file, or a screenshot. The installer reads it from an environment variable precisely so it never has to live in a file you might commit.</p></div><h2 id="2-run-the-installer-for-your-host">2. Run the installer for your host</h2><p>One command wires the MCP server and the local instruction file for your agent. Swap in your key and pick your host. Here is the Codex example:</p><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>curl -fsSL https://www.lamlab.ai/api/install/codex | COGNITION_KEY=cog_me_xxx bash</pre><figcaption>Replace `codex` with `cursor`, `gemini`, or `claude` for other hosts. The key is passed as an env var so it stays out of any file.</figcaption></figure><p>Each host has a matching installer at /api/install/{cursor,codex,gemini,claude}. The script is small and does three things you can verify afterward: it adds the Cognition MCP server to your host&#x27;s config, it writes the managed instruction block that loads Cognition each session, and it prints what it changed so nothing happens behind your back.</p><p>If you would rather wire it by hand, the one value you must get right is the server URL. Use the stable Cognition API host:</p><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>https://www.cognitionus.com/api/integrations/claude-code/mcp/v1</pre><figcaption>The MCP endpoint. Note the leading www.</figcaption></figure><div class="dp-callout warn"><b>Heads up</b><p>This is the single most common setup failure. Website redirects and marketing domains are not safe assumptions for MCP clients, because several clients do not re-send POST bodies across redirects. The installer already uses the stable API host. If you wired it by hand and it will not connect, check this first.</p></div><h2 id="3-restart-then-just-work">3. Restart, then just work</h2><p>Restart the agent so it picks up the new tools. MCP tool lists are cached when the agent process starts, so a brand-new chat in the same process is not always enough, a full restart is. After that, you do not have to do anything special:</p><ol class="dp-steps"><li><span>Start a real task the way you normally would.</span></li><li><span>At the start of meaningful work the agent calls cognition_assist, which loads any approved skills and project context relevant to what you are doing.</span></li><li><span>It applies that judgment as it works, and tells you whose pattern it borrowed when it matters.</span></li><li><span>When it finishes, it reports the outcome, which is the signal that sharpens the brain over time.</span></li></ol><h2 id="4-confirm-it-is-live">4. Confirm it is live</h2><p>You do not have to take it on faith. Type /cognition, or just ask in plain English, &quot;is Cognition connected?&quot; You will get the command palette, your current skills with their freshness, and a health summary. If the palette shows up, you are wired in.</p><div class="dp-callout tip"><b>Tip</b><p>If you want the fullest possible check in one shot, ask &quot;is Cognition healthy?&quot; (routes to /cognition:health). It tells you whether the backend is genuinely persisting receipts and consent rather than just simulating them, which is the difference between &quot;connected&quot; and &quot;fully operational.&quot;</p></div><h2 id="what-to-do-if-it-is-not-working">What to do if it is not working</h2><p>Ninety percent of setup issues are one of three things. The fixes are one line each:</p><div class="dp-table"><table><thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead><tbody><tr><td>"Failed to connect" right after install</td><td>apex 307 redirect drops the POST</td><td>register the www URL, reconnect</td></tr><tr><td>Connected, but no tools show up</td><td>tool list cached at process start</td><td>fully restart the agent, not just a new chat</td></tr><tr><td>Connected, but recall is empty</td><td>wrong workspace, or skill still a draft</td><td>check the workspace and the skill's sharing and approval</td></tr></tbody></table></div><p>If none of those land it, the full troubleshooting guide walks each failure mode in depth, including how to tell a local problem from a backend one in five seconds.</p>
+        <div class="dp-next"><p>Next steps</p><a href="https://www.lamlab.ai/docs/your-first-skill"><span>Get started</span><b>Your first skill: turn one fix into forever →</b></a><a href="https://www.lamlab.ai/docs/the-mental-model"><span>Core concepts</span><b>The mental model: a judgment layer, not a memory store →</b></a></div>
+        <a class="button button-primary dp-cta" href="https://www.lamlab.ai/start?intent=personal&amp;agent=codex">Get a scoped key →</a>
+        <nav class="dp-prevnext" id="dp-prevnext" aria-label="Previous and next guide"></nav>
+      </article>
+      <nav class="dp-toc" id="dp-toc" aria-label="On this page"></nav>
+    </div>
+  </main>
+  <footer><div class="wide foot-grid">
+<div class="foot-brand"><a class="brand" href="index.html"><img src="pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><p>Shared memory for coding agents. By LAM Lab.</p><a class="button button-primary foot-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div>
+<div><h4>Product</h4><a href="index.html">Home</a><a href="index.html#how">How it works</a><a href="pricing.html">Pricing</a><a href="index.html#faq">FAQ</a></div>
+<div><h4>Developers</h4><a href="docs.html">Docs</a><a href="docs-set-up-in-two-minutes.html">Install guide</a><a href="science.html">Science</a><a href="https://www.lamlab.ai/sign-in">Sign in</a></div>
+<div><h4>Company</h4><a href="https://www.lamlab.ai/">LAM Lab</a><a href="https://www.lamlab.ai/privacy">Privacy</a><a href="https://www.lamlab.ai/terms">Terms</a><a href="what-we-did.html">What we did</a></div>
+<div class="foot-base"><span>© 2026 LAM Lab · Design preview</span><button type="button" class="motion-control" id="motion-control" hidden>Pause motion</button></div>
+</div>
+<div class="foot-mark" aria-hidden="true"><span class="foot-word">Cognitum<span class="foot-lit">Cognitum</span></span><span class="foot-bot cog-mascot cog-mascot--wave"></span></div>
+</footer>
+</body>
+</html>
