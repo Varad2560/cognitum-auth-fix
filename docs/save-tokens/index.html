@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Rediscovery is expensive and scales badly; recall is cheap and fixed. Here is exactly where the tokens go, why fast no-match is logged as a coverage signal rather than counted as savings, the back-of-envelope math, and how to read your own real numbers.">
+  <meta name="theme-color" content="#211b21">
+  <title>How Cognition saves you tokens (with the math) · Cognitum by LAM Lab</title>
+  <link rel="icon" href="../../pocket-brain-mark.png">
+  <link rel="preload" href="../../assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../landing.css">
+  <link rel="stylesheet" href="../../pocket-brain-motion.css">
+  <link rel="stylesheet" href="../../shared.css?v=4">
+  <link rel="stylesheet" href="../../polish.css?v=3">
+  <link rel="stylesheet" href="../../nav.css?v=3">
+  <link rel="stylesheet" href="../../footer-fx.css?v=1">
+  <link rel="stylesheet" href="../../pixel-motion-pocket.css">
+  <link rel="stylesheet" href="../../devplat.css?v=4">
+  <script defer src="../../pixel-motion.js"></script>
+  <script defer src="../../pocket-brain-motion.js"></script>
+  <script defer src="../../footer-fx.js?v=3"></script>
+  <script defer src="../../shared.js?v=4"></script>
+  <script defer src="../../docs-data.js?v=1"></script>
+  <script defer src="../../devplat.js?v=1"></script>
+</head>
+<body class="dp-page" data-root="../../" data-doc="save-tokens">
+  <canvas id="pixel-field" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="../../index.html" aria-label="Cognitum home"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../pricing.html">Pricing</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../science.html">Science</a></nav><a class="nav-signin" href="https://www.lamlab.ai/sign-in">Sign in</a><a class="button button-primary nav-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div></div></header>
+  <main id="main" tabindex="-1">
+
+    <div class="wide dp-layout">
+      <aside class="dp-side" id="dp-side" aria-label="Docs"></aside>
+      <article class="dp-article">
+        <nav class="dp-crumb" aria-label="Breadcrumb"><a href="../../docs/index.html">docs</a> / workflows</nav>
+        <span class="dp-meta">Technical · 8 min read</span>
+        <h1>How Cognition saves you tokens (with the math)</h1>
+        <p class="dp-lede">Rediscovery is expensive and scales badly; recall is cheap and fixed. Here is exactly where the tokens go, why fast no-match is logged as a coverage signal rather than counted as savings, the back-of-envelope math, and how to read your own real numbers.</p>
+        <p>The single most expensive thing a coding agent does is rediscover something your team already knows. It greps the repo, reads five files that turn out to be irrelevant, tries an approach a teammate abandoned last month, hits the same wall, backs out, and tries again. Every one of those steps is tokens in and tokens out, and none of it produced anything you did not already have somewhere.</p><p>Cognition attacks this directly. This guide is the honest version: where the tokens actually go, the shape of the savings, and how to verify it on your own usage instead of trusting a marketing number.</p><h2 id="two-cost-curves-not-one">Two cost curves, not one</h2><p>The key idea is that rediscovery and recall have fundamentally different cost curves. Rediscovery is variable and unbounded: the more lost the agent gets, the more it costs, and a genuinely confusing problem can spiral. Recall is fixed and small: loading a skill is a roughly constant cost paid once, up front, before the spiral can start.</p><div class="dp-table"><table><thead><tr><th>Path</th><th>Token cost</th><th>Scales with</th></tr></thead><tbody><tr><td>Rediscover a known fix</td><td>high, variable</td><td>how lost the agent gets</td></tr><tr><td>Load the matching skill</td><td>low, fixed</td><td>nothing, paid once</td></tr><tr><td>Fast no-match</td><td>near zero</td><td>nothing</td></tr></tbody></table></div><div class="dp-callout note"><b>Note</b><p>These are directional, not a guarantee. Your real ratio depends on repo size, task complexity, and how often your work hits known territory. The point is the shape, not a specific multiplier: rediscovery scales badly and recall does not, so the savings grow with exactly the hard problems where you need them most.</p></div><h2 id="a-back-of-envelope-example">A back-of-envelope example</h2><p>Make it concrete. Say an agent hits a config gotcha your team has solved before. Cold, it might spend several thousand tokens exploring: reading config files, the build script, the error, a few wrong hypotheses, the eventual fix. Call it a few thousand tokens of round-trips, plus your wall-clock time watching it.</p><p>Warm, with the skill in the brain, the agent loads a few hundred tokens of structured skill (trigger, steps, checks, why) before it starts, recognizes the situation, and goes straight to the fix. The exploration never happens. The skill cost is paid once and amortizes across every future occurrence and every teammate who hits it.</p><p>The asymmetry is the whole game: you pay a small fixed cost to avoid a large variable one, and the trade gets better every time the situation recurs.</p><h2 id="why-the-no-match-is-the-quiet-hero">Why the no-match is the quiet hero</h2><p>Most retrieval systems always return something, because returning the nearest chunk is free for them. But it is not free for you: every irrelevant chunk it injects is context your agent now has to read, weigh, and usually ignore, and sometimes it chases the noise instead of ignoring it. That is tokens spent to make the answer worse.</p><p>Cognition does the opposite. When nothing genuinely matches, it says so fast and injects nothing. A near-zero no-match is not a failure to be apologized for; it is the system declining to spend your tokens on a guess. Over a long session, the no-matches you never notice can save more than the hits you do.</p><h2 id="stop-re-priming-from-scratch-every-session">Stop re-priming from scratch every session</h2><p>There is a second, sneakier drain: re-establishing context the agent had yesterday. A fresh agent starts amnesiac, so a chunk of every long session goes to re-explaining the stack, conventions, and goals it already learned once. Saved project context and approved skills prime that in a single load instead of re-deriving it turn by turn. The persistent-context guide covers how to set that up; the token effect is that the expensive &quot;getting oriented&quot; phase mostly disappears.</p><h2 id="read-your-own-numbers">Read your own numbers</h2><p>Do not take any of this on faith, including from us. Cognition keeps the receipts and will show them:</p><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>&quot;show me my stats&quot;
+  → tokens saved, hours saved, hit rate, each with its basis</pre><figcaption>Routes to cognition_status. Accept the follow-up to render an ascii dashboard for any host or a mermaid chart for markdown.</figcaption></figure><p>Then pair it with the activity ledger to see which skills actually earned the savings, so you know what to keep, refresh, or retire:</p><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>&quot;what did Cognition use?&quot;
+  → every activation: trigger, sources, action, result, timestamp</pre><figcaption>Routes to the call ledger. It even logs the fast no-matches, the moments it deliberately spent nothing.</figcaption></figure><div class="dp-callout tip"><b>Tip</b><p>If you want to sanity-check the value honestly, watch the hit rate over a week of real work rather than a single session. Savings concentrate in repeated, known-territory tasks; a week smooths out the noise of any one day.</p></div>
+        <div class="dp-next"><p>Next steps</p><a href="../../docs/persistent-context/index.html"><span>Workflows</span><b>Stop re-explaining yourself: persistent project context →</b></a><a href="../../docs/get-unstuck-faster/index.html"><span>Workflows</span><b>Get unstuck faster: decision trees, orchestration, and the stuck trigger →</b></a></div>
+        <a class="button button-primary dp-cta" href="https://www.lamlab.ai/start?intent=personal&amp;agent=codex">Get a scoped key →</a>
+        <nav class="dp-prevnext" id="dp-prevnext" aria-label="Previous and next guide"></nav>
+      </article>
+      <nav class="dp-toc" id="dp-toc" aria-label="On this page"></nav>
+    </div>
+  </main>
+  <footer><div class="wide foot-grid">
+<div class="foot-brand"><a class="brand" href="../../index.html"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><p>Shared memory for coding agents. By LAM Lab.</p><a class="button button-primary foot-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div>
+<div><h4>Product</h4><a href="../../index.html">Home</a><a href="../../index.html#how">How it works</a><a href="../../pricing.html">Pricing</a><a href="../../index.html#faq">FAQ</a></div>
+<div><h4>Developers</h4><a href="../../docs/index.html">Docs</a><a href="../../docs/set-up-in-two-minutes/index.html">Install guide</a><a href="../../science.html">Science</a><a href="https://www.lamlab.ai/sign-in">Sign in</a></div>
+<div><h4>Company</h4><a href="https://www.lamlab.ai/">LAM Lab</a><a href="https://www.lamlab.ai/privacy">Privacy</a><a href="https://www.lamlab.ai/terms">Terms</a><a href="../../what-we-did.html">What we did</a></div>
+<div class="foot-base"><span>© 2026 LAM Lab · Design preview</span><button type="button" class="motion-control" id="motion-control" hidden>Pause motion</button></div>
+</div>
+<div class="foot-mark" aria-hidden="true"><span class="foot-word">Cognitum<span class="foot-lit">Cognitum</span></span><span class="foot-bot cog-mascot cog-mascot--wave"></span></div>
+</footer>
+</body>
+</html>

@@ -17,9 +17,10 @@
   // Article: side nav + prev/next
   const slug = document.body.dataset.doc;
   const side = document.getElementById('dp-side');
-  if (side) side.innerHTML = `<details class="dp-side-box" open><summary>All guides</summary>` + window.DOCS.map(g => `
+  if (side) side.innerHTML = `<details class="dp-side-box"><summary>All guides</summary><a class="dp-install" href="https://www.lamlab.ai/cognition/install">Installer: pick your tool and OS ↗</a>` + window.DOCS.map(g => `
     <p class="dp-side-group">${g.group}</p><ul>${g.items.map(d => `<li><a href="${docHref(d)}"${d.slug === slug ? ' aria-current="page"' : ''}>${esc(d.title)}${ext(d)}</a></li>`).join('')}</ul>`).join('') + '</details>';
-  if (side && matchMedia('(max-width:1020px)').matches) side.querySelector('details').open = false;
+  // Starts collapsed so phones see the article first; opened on wide screens where it sits beside the article.
+  if (side && matchMedia('(min-width:1021px)').matches) side.querySelector('details').open = true;
   const pn = document.getElementById('dp-prevnext');
   if (pn && slug) {
     const i = all.findIndex(d => d.slug === slug), prev = all[i - 1], next = all[i + 1];

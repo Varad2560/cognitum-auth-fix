@@ -157,3 +157,8 @@
 .dp-page main,.dp-page footer{position:relative;z-index:1}
 .dp-article{overflow-wrap:break-word}
 .dp-steps li{grid-template-columns:32px minmax(0,1fr)}.dp-steps li span{overflow-wrap:anywhere}
+.dp-install{display:block;margin:6px 0 4px;padding:9px 10px;border:1px solid var(--edge);border-radius:9px;color:var(--cream)!important;text-decoration:none!important;font-size:.84rem}.dp-install:hover{background:#251e26}
+.dp-installer{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:-20px 0 16px;padding:22px 24px;border:1px solid #8d7587;border-radius:16px;background:linear-gradient(120deg,#2c232c,#1b171c);text-decoration:none!important}
+.dp-installer>span:first-child{display:grid;gap:4px}
+.dp-installer b{color:var(--cream);font-weight:550;font-size:1.15rem;letter-spacing:-.02em}
+@media(max-width:660px){.dp-installer{flex-direction:column;align-items:flex-start;margin-top:-28px}}

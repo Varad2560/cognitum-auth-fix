@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Connect Cognition to ChatGPT or Claude in about two minutes. No key to paste, no terminal: sign in with your Cognition account and click Allow to use your Cognition brain from chat.">
+  <meta name="theme-color" content="#211b21">
+  <title>Use Cognition in ChatGPT and Claude · Cognitum by LAM Lab</title>
+  <link rel="icon" href="../../pocket-brain-mark.png">
+  <link rel="preload" href="../../assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../landing.css">
+  <link rel="stylesheet" href="../../pocket-brain-motion.css">
+  <link rel="stylesheet" href="../../shared.css?v=4">
+  <link rel="stylesheet" href="../../polish.css?v=3">
+  <link rel="stylesheet" href="../../nav.css?v=3">
+  <link rel="stylesheet" href="../../footer-fx.css?v=1">
+  <link rel="stylesheet" href="../../pixel-motion-pocket.css">
+  <link rel="stylesheet" href="../../devplat.css?v=4">
+  <script defer src="../../pixel-motion.js"></script>
+  <script defer src="../../pocket-brain-motion.js"></script>
+  <script defer src="../../footer-fx.js?v=3"></script>
+  <script defer src="../../shared.js?v=4"></script>
+  <script defer src="../../docs-data.js?v=1"></script>
+  <script defer src="../../devplat.js?v=1"></script>
+</head>
+<body class="dp-page" data-root="../../" data-doc="use-cognition-in-chatgpt-and-claude">
+  <canvas id="pixel-field" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="../../index.html" aria-label="Cognitum home"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../pricing.html">Pricing</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../science.html">Science</a></nav><a class="nav-signin" href="https://www.lamlab.ai/sign-in">Sign in</a><a class="button button-primary nav-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div></div></header>
+  <main id="main" tabindex="-1">
+
+    <div class="wide dp-layout">
+      <aside class="dp-side" id="dp-side" aria-label="Docs"></aside>
+      <article class="dp-article">
+        <nav class="dp-crumb" aria-label="Breadcrumb"><a href="../../docs/index.html">docs</a> / get started</nav>
+        <span class="dp-meta">Non-technical · 4 min read</span>
+        <h1>Use Cognition in ChatGPT and Claude</h1>
+        <p class="dp-lede">Connect Cognition to ChatGPT or Claude in about two minutes. No key to paste, no terminal: sign in with your Cognition account and click Allow to use your Cognition brain from chat.</p>
+        <p>Cognition is the same brain whether you use it from a coding agent or from a chat app. Once connected, ChatGPT or Claude can read what your team already knows, pick up where you left off, and save new lessons when you ask, using the same account you already have.</p><div class="dp-callout note"><b>Note</b><p>You need a Cognition account first. If you do not have one, create it at lamlab.ai/start, then come back here.</p></div><h2 id="which-chatgpt-plans-work">Which ChatGPT plans work</h2><ul class="dp-list"><li><span>ChatGPT Pro, Business, Enterprise and Edu: connect to read your Cognition memory and, with write access, save new lessons, workspaces and handoffs.</span></li><li><span>ChatGPT Plus and Free: OpenAI does not list custom MCP servers for these plans. If you do not see Add custom MCP server, use the Claude connector below instead, or your coding agent.</span></li></ul><h2 id="connect-chatgpt">Connect ChatGPT</h2><ol class="dp-steps"><li><span>In ChatGPT on the web, open Settings, then Plugins, then Add, then Add custom MCP server. Custom MCP servers work on the web only.</span></li><li><span>Name it Cognition and paste this URL: https://www.lamlab.ai/mcp/connector</span></li><li><span>Set Authentication to OAuth. Open Advanced OAuth settings, keep cognition:full ticked, and untick OIDC.</span></li><li><span>Tick I understand and want to continue, then Create, then Continue.</span></li><li><span>Sign in with the same email as your Cognition account and click Allow on the Cognition page.</span></li></ol><h2 id="connect-claude">Connect Claude</h2><ol class="dp-steps"><li><span>In Claude, open Settings, then Connectors, then Add custom connector.</span></li><li><span>Name it Cognition and paste the same URL: https://www.lamlab.ai/mcp/connector</span></li><li><span>Click Connect, sign in with your Cognition account, and click Allow.</span></li></ol><h2 id="try-it">Try it</h2><p>Start a new chat, turn on Cognition from the tools menu, and ask in plain language:</p><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>&quot;Where did we leave off?&quot;
+&quot;List my Cognition workspaces&quot;
+&quot;What does Cognition know about this customer?&quot;
+&quot;Remember that we decided to keep partner calls to 30 minutes&quot;</pre><figcaption>For a direct lookup, the app can call the matching Cognition tool without loading the full instructions first. Saving requires write access.</figcaption></figure><h2 id="what-it-can-and-cannot-do">What it can and cannot do</h2><ul class="dp-list"><li><span>It acts as you, using the workspace and permissions of your Cognition install key. A full connector grant can list saved workspaces you can access even when the install key is read-only. It cannot save without write access.</span></li><li><span>Every action is labelled read, write or delete. Your chat app's plugin permission setting decides which ones it confirms with you first. On the default setting it may save without asking, so change it if you want a confirmation every time.</span></li><li><span>Your coding agents and chat apps share saved memories and lessons they can access, not the same tool set. Chat cannot read or send through your other connectors and does not run local installs or updates.</span></li><li><span>Name the workspace when you want to pick up a project. Cognition does not substitute an unrelated workspace's handoff. Your own handoffs can be recalled; teammates' handoffs are visible only when that teammate shared the workspace and you have access to it.</span></li><li><span>Access ends when you disconnect it in Cognition settings, after 90 days, or as soon as you leave the workspace.</span></li></ul><h2 id="if-something-goes-wrong">If something goes wrong</h2><ul class="dp-list"><li><span>Account needs attention: your email is linked to more than one Cognition account. Sign in with the email you use day to day, or ask your Cognition admin to link the right account.</span></li><li><span>Set up Cognition first: this email has no Cognition workspace yet. Finish setup at lamlab.ai/start, then connect again.</span></li><li><span>The connection fails right after Allow: open Advanced OAuth settings again and make sure OIDC is unticked.</span></li><li><span>You do not see the option to add a custom server: your ChatGPT plan most likely does not offer it (Plus and Free). Use Claude instead, or ask your workspace admin on Business or Enterprise to add Cognition for everyone.</span></li><li><span>A newer Cognition feature is missing, or ChatGPT answers with the wrong tool: ChatGPT keeps the tool list from when you connected. Open Settings, then Plugins, then Cognition by LAM Lab, then Manage app, and click Refresh tools. Then start a new chat.</span></li></ul><div class="dp-callout tip"><b>Tip</b><p>Admins on ChatGPT Business or Enterprise, or Claude Team or Enterprise, can usually add a connector once for the whole organisation, so teammates only switch it on.</p></div>
+        <div class="dp-next"><p>Next steps</p><a href="../../docs/for-non-technical-teammates/index.html"><span>For teams</span><b>Cognition for non-technical teammates →</b></a><a href="../../docs/one-brain-every-agent/index.html"><span>Build & scale</span><b>One brain, every agent: extrapolating Cognition across hosts and teammates →</b></a></div>
+        <a class="button button-primary dp-cta" href="https://www.lamlab.ai/start?intent=personal&amp;agent=codex">Get a scoped key →</a>
+        <nav class="dp-prevnext" id="dp-prevnext" aria-label="Previous and next guide"></nav>
+      </article>
+      <nav class="dp-toc" id="dp-toc" aria-label="On this page"></nav>
+    </div>
+  </main>
+  <footer><div class="wide foot-grid">
+<div class="foot-brand"><a class="brand" href="../../index.html"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><p>Shared memory for coding agents. By LAM Lab.</p><a class="button button-primary foot-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div>
+<div><h4>Product</h4><a href="../../index.html">Home</a><a href="../../index.html#how">How it works</a><a href="../../pricing.html">Pricing</a><a href="../../index.html#faq">FAQ</a></div>
+<div><h4>Developers</h4><a href="../../docs/index.html">Docs</a><a href="../../docs/set-up-in-two-minutes/index.html">Install guide</a><a href="../../science.html">Science</a><a href="https://www.lamlab.ai/sign-in">Sign in</a></div>
+<div><h4>Company</h4><a href="https://www.lamlab.ai/">LAM Lab</a><a href="https://www.lamlab.ai/privacy">Privacy</a><a href="https://www.lamlab.ai/terms">Terms</a><a href="../../what-we-did.html">What we did</a></div>
+<div class="foot-base"><span>© 2026 LAM Lab · Design preview</span><button type="button" class="motion-control" id="motion-control" hidden>Pause motion</button></div>
+</div>
+<div class="foot-mark" aria-hidden="true"><span class="foot-word">Cognitum<span class="foot-lit">Cognitum</span></span><span class="foot-bot cog-mascot cog-mascot--wave"></span></div>
+</footer>
+</body>
+</html>

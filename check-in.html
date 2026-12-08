@@ -46,9 +46,9 @@ ol{padding-left:20px}
 </head>
 <body>
 <main class="wrap">
-  <p class="kick">Cognitum site v6 · first check-in · Dec 9, 2026</p>
+  <p class="kick">Cognitum site v7 · layout applied to all docs · Dec 9, 2026</p>
   <h1>Pricing, Docs and Science in the new design.</h1>
-  <p class="lede">Click from the new homepage to all three, on desktop and mobile. Below that are the current live URLs and where each should lead, then what I need from you. It keeps the current v4 look until the brand colour and logo are settled.</p>
+  <p class="lede">Click from the new homepage to all three, on desktop and mobile. Below that are the current live URLs and where each should lead. It keeps the current v4 look until the brand colour and logo are settled.</p>
 
   <section aria-labelledby="pv">
     <div class="sec-head">
@@ -58,8 +58,8 @@ ol{padding-left:20px}
     <div class="tabs" role="group" aria-label="Jump to page" style="margin-bottom:12px">
       <button type="button" data-p="index.html" aria-pressed="true">Home</button>
       <button type="button" data-p="pricing.html" aria-pressed="false">Pricing</button>
-      <button type="button" data-p="docs.html" aria-pressed="false">Docs</button>
-      <button type="button" data-p="docs-set-up-in-two-minutes.html" aria-pressed="false">Template article</button>
+      <button type="button" data-p="docs/index.html" aria-pressed="false">Docs</button>
+      <button type="button" data-p="docs/set-up-in-two-minutes/index.html" aria-pressed="false">Setup article</button>
       <button type="button" data-p="science.html" aria-pressed="false">Science</button>
     </div>
     <div class="stage" id="stage"><div class="frame" id="frame"><div class="bar"><span id="addr">index.html</span><a id="open" href="index.html" target="_blank" rel="noopener">Open full page ↗</a></div><iframe id="view" src="index.html" title="Site preview"></iframe></div></div>
@@ -83,10 +83,10 @@ ol{padding-left:20px}
         <tr><td><code>/cognition</code> (home)</td><td>New homepage</td><td><span class="tag built">Built</span></td></tr>
         <tr><td><code>/pricing</code></td><td>New pricing page (plan picker)</td><td><span class="tag built">Built</span></td></tr>
         <tr><td><code>/docs</code></td><td>Developer platform home</td><td><span class="tag built">Built</span></td></tr>
-        <tr><td><code>/docs/set-up-in-two-minutes</code></td><td>Template article</td><td><span class="tag built">Built</span></td></tr>
-        <tr><td><code>/docs/*</code> (other 16 guides)</td><td>Same article layout, one page each</td><td><span class="tag next">After layout is agreed</span></td></tr>
+        <tr><td><code>/docs/set-up-in-two-minutes</code></td><td>Same URL, new article layout</td><td><span class="tag built">Built</span></td></tr>
+        <tr><td><code>/docs/*</code> (other 16 guides)</td><td>Same URLs, new article layout</td><td><span class="tag built">Built</span></td></tr>
         <tr><td><code>/science</code></td><td>New Science page, linked from the nav and the Developer platform</td><td><span class="tag built">Built</span></td></tr>
-        <tr><td><code>/cognition/install</code></td><td>Template article (same setup content)</td><td><span class="tag built">Built</span></td></tr>
+        <tr><td><code>/cognition/install</code></td><td>Stays the working installer (tool and OS picker); linked from Docs, every article side nav and the footer</td><td><span class="tag live">Keep live</span></td></tr>
         <tr><td><code>/start</code>, <code>/sign-in</code>, <code>/builders</code> (Teams pilot)</td><td>Stay on the live product; checkout untouched</td><td><span class="tag live">Keep live</span></td></tr>
         <tr><td><code>/use-cases</code>, <code>/benchmarks</code>, <code>/security</code></td><td>In the live nav, not in the new nav yet</td><td><span class="tag next">Your call</span></td></tr>
         <tr><td>Footer: <code>/compare</code>, <code>/team-brain</code>, <code>/ask</code>, <code>/value</code>, <code>/developers/*</code>, <code>/news</code>, <code>/careers</code></td><td>Not in the new footer yet; <code>/developers/*</code> could move into the Developer platform</td><td><span class="tag next">Your call</span></td></tr>
@@ -96,14 +96,6 @@ ol{padding-left:20px}
     <p class="hint">New nav and footer on every page: Home, Pricing, Docs, Science. Jo does the live switch and checks that existing links and checkout still work.</p>
   </section>
 
-  <section aria-labelledby="ask">
-    <h2 id="ask">4. What I need from you</h2>
-    <ol>
-      <li><b>Article layout:</b> does the template work? Once you agree, I'll apply it to the other 16 guides.</li>
-      <li><b>Brand:</b> the colour (Jo suggested light blue over purple), the logo files, and the name: Cognition or Cognitum.</li>
-      <li><b>Nav:</b> should Use cases, Benchmarks and Security stay in the main nav?</li>
-    </ol>
-  </section>
 </main>
 <script>
 (() => {
@@ -119,7 +111,7 @@ ol{padding-left:20px}
   const press = (group, btn) => group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
   document.querySelector('.size').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; w = +b.dataset.w; press(b.parentElement, b); fit(); });
   document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; view.src = b.dataset.p; press(b.parentElement, b); });
-  view.addEventListener('load', () => { try { const p = view.contentWindow.location.pathname.split('/').pop() || 'index.html'; addr.textContent = p; open.href = p;
+  view.addEventListener('load', () => { try { const full = view.contentWindow.location.pathname, base = location.pathname.replace(/[^/]*$/, ''); const p = full.startsWith(base) ? (full.slice(base.length) || 'index.html') : full; addr.textContent = p; open.href = p;
     document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); } catch {} });
   addEventListener('resize', fit); fit();
 })();

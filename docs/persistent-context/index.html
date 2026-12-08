@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="If you retype your stack, conventions, and preferences in every new chat, you are paying a tax. Save them once as a project context and Cognition auto-loads the right one by relevance, so the agent walks in already knowing how you work.">
+  <meta name="theme-color" content="#211b21">
+  <title>Stop re-explaining yourself: persistent project context · Cognitum by LAM Lab</title>
+  <link rel="icon" href="../../pocket-brain-mark.png">
+  <link rel="preload" href="../../assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../landing.css">
+  <link rel="stylesheet" href="../../pocket-brain-motion.css">
+  <link rel="stylesheet" href="../../shared.css?v=4">
+  <link rel="stylesheet" href="../../polish.css?v=3">
+  <link rel="stylesheet" href="../../nav.css?v=3">
+  <link rel="stylesheet" href="../../footer-fx.css?v=1">
+  <link rel="stylesheet" href="../../pixel-motion-pocket.css">
+  <link rel="stylesheet" href="../../devplat.css?v=4">
+  <script defer src="../../pixel-motion.js"></script>
+  <script defer src="../../pocket-brain-motion.js"></script>
+  <script defer src="../../footer-fx.js?v=3"></script>
+  <script defer src="../../shared.js?v=4"></script>
+  <script defer src="../../docs-data.js?v=1"></script>
+  <script defer src="../../devplat.js?v=1"></script>
+</head>
+<body class="dp-page" data-root="../../" data-doc="persistent-context">
+  <canvas id="pixel-field" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="../../index.html" aria-label="Cognitum home"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../pricing.html">Pricing</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../science.html">Science</a></nav><a class="nav-signin" href="https://www.lamlab.ai/sign-in">Sign in</a><a class="button button-primary nav-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div></div></header>
+  <main id="main" tabindex="-1">
+
+    <div class="wide dp-layout">
+      <aside class="dp-side" id="dp-side" aria-label="Docs"></aside>
+      <article class="dp-article">
+        <nav class="dp-crumb" aria-label="Breadcrumb"><a href="../../docs/index.html">docs</a> / workflows</nav>
+        <span class="dp-meta">Everyone · 7 min read</span>
+        <h1>Stop re-explaining yourself: persistent project context</h1>
+        <p class="dp-lede">If you retype your stack, conventions, and preferences in every new chat, you are paying a tax. Save them once as a project context and Cognition auto-loads the right one by relevance, so the agent walks in already knowing how you work.</p>
+        <p>Every new chat with a fresh agent starts from zero. So you re-explain: this is the stack, here are the repo conventions, this is the output format I like, here is what the project is trying to do, here is the file you should always look at. Then the context window reshuffles, or you open a new session tomorrow, and you do it all again. That repetition is a tax, and project contexts are how you stop paying it.</p><h2 id="what-a-project-context-actually-is">What a project context actually is</h2><p>A project context is a named, durable bundle of the things you would otherwise re-explain: preferences, goals, conventions, and one or two reference docs that should always be in scope. It persists across context reshuffles and brand-new chats, and it is scoped, so your &quot;LinkedIn agent&quot; context does not bleed into your &quot;API refactor&quot; context.</p><p>Crucially, you do not have to remember to attach it. cognition_assist auto-loads the best-matching context by relevance when you start work, so the agent shows up already oriented.</p><h2 id="create-one-in-plain-english">Create one in plain English</h2><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>&quot;remember my preferences for the LinkedIn agent project&quot;</pre><figcaption>Routes to cognition_project (action: save). Name it, set the goals, attach the key docs.</figcaption></figure><p>What is worth putting in, and what is not:</p><ul class="dp-list"><li><span>Coding style and repo conventions you are tired of restating (naming, structure, the lint rules that matter).</span></li><li><span>Output format and tone you prefer for this work (terse PRs, no emojis, commit message style).</span></li><li><span>Project goals and hard constraints the agent should hold across sessions (the deadline, the thing you must not break, the platform you target).</span></li><li><span>One or two reference docs to always include, the architecture note or the style guide, not your entire wiki.</span></li></ul><div class="dp-callout warn"><b>Heads up</b><p>A project context is a living README, not a junk drawer. The failure mode is dumping everything in &quot;just in case,&quot; which buries the few things that matter under noise the agent has to wade through. A tight context the agent actually reads beats a sprawling one it skims.</p></div><h2 id="how-loading-works">How loading works</h2><p>When you start a task, Cognition matches your intent and the files in play against your saved contexts and loads the most relevant one. You can hold several, one per project or workspace, and the right one comes up on its own. That relevance match is why naming and scoping the context well pays off: a clearly-scoped context matches cleanly, a catch-all context matches everything weakly.</p><div class="dp-callout note"><b>Note</b><p>A collaborator&#x27;s saved copy can narrow, but never widen, the workspace owner&#x27;s sharing. If the owner makes the workspace private or archives it, collaborator copies stop appearing.</p></div><p>You can open a saved subfolder by its display name. Opening a workspace from a coding agent can add a starting point for a handoff; it does not mean there is already work to resume.</p><h2 id="the-why-did-my-preferences-reset-question">The &quot;why did my preferences reset?&quot; question</h2><p>This is the most common confusion, so it deserves a direct answer. If your preferences keep resetting after a context reshuffle or a new chat, it is almost always because they were never saved as a project context in the first place, they lived only in the conversation, which is ephemeral by design. Save them once with cognition_project and the reset stops, because the context is now durable storage the agent reloads, not chat history it forgets.</p><div class="dp-callout note"><b>Note</b><p>Saved contexts survive reshuffles precisely because they are not part of the conversation. That separation is the feature: the conversation can be summarized or rotated freely without losing how you work.</p></div><h2 id="keeping-it-sharp-over-time">Keeping it sharp over time</h2><div class="dp-callout tip"><b>Tip</b><p>Revisit the context when the project changes shape, not on a schedule. When you switch frameworks, change a convention, or hit a new hard constraint, update the context in the same breath. And prune: the doc you attached three months ago that nobody references anymore is now just tokens. Treat staleness here the way you would in code.</p></div>
+        <div class="dp-next"><p>Next steps</p><a href="../../docs/save-tokens/index.html"><span>Workflows</span><b>How Cognition saves you tokens (with the math) →</b></a><a href="../../docs/one-brain-every-agent/index.html"><span>Build & scale</span><b>One brain, every agent: extrapolating Cognition across hosts and teammates →</b></a></div>
+        <a class="button button-primary dp-cta" href="https://www.lamlab.ai/start?intent=personal&amp;agent=codex">Get a scoped key →</a>
+        <nav class="dp-prevnext" id="dp-prevnext" aria-label="Previous and next guide"></nav>
+      </article>
+      <nav class="dp-toc" id="dp-toc" aria-label="On this page"></nav>
+    </div>
+  </main>
+  <footer><div class="wide foot-grid">
+<div class="foot-brand"><a class="brand" href="../../index.html"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><p>Shared memory for coding agents. By LAM Lab.</p><a class="button button-primary foot-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div>
+<div><h4>Product</h4><a href="../../index.html">Home</a><a href="../../index.html#how">How it works</a><a href="../../pricing.html">Pricing</a><a href="../../index.html#faq">FAQ</a></div>
+<div><h4>Developers</h4><a href="../../docs/index.html">Docs</a><a href="../../docs/set-up-in-two-minutes/index.html">Install guide</a><a href="../../science.html">Science</a><a href="https://www.lamlab.ai/sign-in">Sign in</a></div>
+<div><h4>Company</h4><a href="https://www.lamlab.ai/">LAM Lab</a><a href="https://www.lamlab.ai/privacy">Privacy</a><a href="https://www.lamlab.ai/terms">Terms</a><a href="../../what-we-did.html">What we did</a></div>
+<div class="foot-base"><span>© 2026 LAM Lab · Design preview</span><button type="button" class="motion-control" id="motion-control" hidden>Pause motion</button></div>
+</div>
+<div class="foot-mark" aria-hidden="true"><span class="foot-word">Cognitum<span class="foot-lit">Cognitum</span></span><span class="foot-bot cog-mascot cog-mascot--wave"></span></div>
+</footer>
+</body>
+</html>
