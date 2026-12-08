@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="The fastest way to feel the value. Solve one annoying thing once, capture it as a skill with real structure, and watch the next agent skip the struggle entirely. A full worked example, plus what makes a first skill stick.">
+  <meta name="theme-color" content="#211b21">
+  <title>Your first skill: turn one fix into forever · Cognitum by LAM Lab</title>
+  <link rel="icon" href="../../pocket-brain-mark.png">
+  <link rel="preload" href="../../assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../landing.css">
+  <link rel="stylesheet" href="../../pocket-brain-motion.css">
+  <link rel="stylesheet" href="../../shared.css?v=4">
+  <link rel="stylesheet" href="../../polish.css?v=3">
+  <link rel="stylesheet" href="../../nav.css?v=3">
+  <link rel="stylesheet" href="../../footer-fx.css?v=1">
+  <link rel="stylesheet" href="../../pixel-motion-pocket.css">
+  <link rel="stylesheet" href="../../devplat.css?v=4">
+  <script defer src="../../pixel-motion.js"></script>
+  <script defer src="../../pocket-brain-motion.js"></script>
+  <script defer src="../../footer-fx.js?v=3"></script>
+  <script defer src="../../shared.js?v=4"></script>
+  <script defer src="../../docs-data.js?v=1"></script>
+  <script defer src="../../devplat.js?v=1"></script>
+</head>
+<body class="dp-page" data-root="../../" data-doc="your-first-skill">
+  <canvas id="pixel-field" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="../../index.html" aria-label="Cognitum home"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../pricing.html">Pricing</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../science.html">Science</a></nav><a class="nav-signin" href="https://www.lamlab.ai/sign-in">Sign in</a><a class="button button-primary nav-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div></div></header>
+  <main id="main" tabindex="-1">
+
+    <div class="wide dp-layout">
+      <aside class="dp-side" id="dp-side" aria-label="Docs"></aside>
+      <article class="dp-article">
+        <nav class="dp-crumb" aria-label="Breadcrumb"><a href="../../docs/index.html">docs</a> / get started</nav>
+        <span class="dp-meta">Everyone · 8 min read</span>
+        <h1>Your first skill: turn one fix into forever</h1>
+        <p class="dp-lede">The fastest way to feel the value. Solve one annoying thing once, capture it as a skill with real structure, and watch the next agent skip the struggle entirely. A full worked example, plus what makes a first skill stick.</p>
+        <p>Reading about memory is abstract. Feeling it is not. Do this exercise once with a real problem from your own work and the entire product clicks into place, because you will have personally watched the second agent be better than the first one purely because the first one learned.</p><p>This guide is the full loop, start to finish, with a concrete example. Budget about ten minutes the first time. Every time after that it is closer to thirty seconds.</p><h2 id="why-a-skill-is-not-a-note">Why a skill is not a note</h2><p>Most memory tools store text and hope it is findable later. A skill is different in kind: it is an executable process with provenance. It carries the trigger that should fire it, the ordered steps to follow, the checks that prove it worked, and the reasoning that makes it survive small changes in the world. That structure is what lets a future agent load it before it starts reasoning, instead of stumbling onto a stale note halfway through.</p><p>The practical consequence: a good skill makes the next attempt cost less context, not more. A bad &quot;skill&quot; is just a paragraph that adds noise. The structure below is how you stay on the right side of that line.</p><h2 id="step-1-pick-something-that-actually-bit-you">Step 1: pick something that actually bit you</h2><p>The best first skill is a fix that took you more than one try. Friction is the signal. Good candidates:</p><ul class="dp-list"><li><span>A flaky environment variable or config that breaks deploys until you set it just so.</span></li><li><span>A migration or release step everyone on the team forgets in the same place.</span></li><li><span>A debugging path that looked like one thing and turned out to be another.</span></li><li><span>A non-code example: a sales objection with a known winning answer, or an onboarding step new hires always miss.</span></li></ul><p>Avoid, for your first one, anything you will genuinely never see again. A skill earns its keep through reuse; a one-off has nothing to compound.</p><h2 id="step-2-let-cognition-draft-it">Step 2: let Cognition draft it</h2><p>When a reusable workflow shows up in real work, Cognition will offer, exactly once, to capture it. You can also trigger it yourself at any moment in plain English:</p><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>&quot;turn this into a skill&quot;</pre><figcaption>Routes to cognition_save_skill. No syntax to memorize; the sentence is the command.</figcaption></figure><p>It drafts a structured SKILL.md with four sections. Here is what a real one looks like for a deploy gotcha, so you can see the shape rather than just the labels:</p><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre># When to fire
+Deploying the API and the build fails on a missing
+DATABASE_URL even though .env looks correct.
+
+# Steps
+1. Confirm the var is in the deploy environment, not just .env
+   (the CI runner does not read .env).
+2. Set it in the platform dashboard under Settings &gt; Env.
+3. Redeploy; the build picks it up at runtime, not build time.
+
+# Checks
+- Build log shows the migration step connecting, not ECONNREFUSED.
+- `/health` returns 200 within 30s of deploy.
+
+# Why it works
+The failure looks like a code bug but is an environment
+boundary: .env is local-only. The runner needs the var set
+in the platform, and it is read at runtime, so a rebuild
+without the var set still fails the same way.</pre><figcaption>A real skill, not a note. The &quot;Why it works&quot; is what stops the next agent from re-debugging the code instead of the environment.</figcaption></figure><h2 id="step-3-tighten-the-trigger">Step 3: tighten the trigger</h2><p>This is the one part worth spending an extra minute on. The trigger is how a future agent recognizes the moment to load this skill. Too vague (&quot;deploy problems&quot;) and it either never fires or fires on everything. Too narrow (&quot;the exact error string from last Tuesday&quot;) and it never matches again. Aim for the recognizable situation: the symptom plus the context that makes it specific.</p><div class="dp-callout tip"><b>Tip</b><p>A good test: read only the &quot;When to fire&quot; section and ask, would an agent who has never seen this problem know that now is the time? If yes, the trigger is doing its job.</p></div><h2 id="step-4-approve-it">Step 4: approve it</h2><div class="dp-callout warn"><b>Heads up</b><p>Nothing is saved without your explicit yes. Drafts live in your private workspace until you approve them, so a half-baked idea never leaks into the team brain. This is the governance gate that keeps recall trustworthy, and it is not optional, which is the point.</p></div><p>Read the draft, fix anything wrong, and approve. It saves with your name attached as the author, so when a teammate&#x27;s agent uses it later, the attribution travels with it: they know whose judgment they are applying and when it was last confirmed.</p><h2 id="step-5-watch-it-fire-then-close-the-loop">Step 5: watch it fire, then close the loop</h2><p>Next session, hit the same situation. The agent loads the skill before reasoning, applies the steps, and runs the checks. Then do the one thing most people skip and that matters most:</p><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>&quot;that skill helped&quot;      →  cognition_report_skill_outcome</pre><figcaption>Helpful outcomes potentiate the skill so it ranks higher next time. If it was stale, say so, and it gets flagged to refresh instead of quietly misleading the next person.</figcaption></figure><p>That single signal is the training data for the whole ranking system. A skill three teammates confirm outranks one nobody has used since you wrote it. Skills that stop working decay and retire. The loop only compounds if the outcome comes back.</p><h2 id="common-first-skill-mistakes">Common first-skill mistakes</h2><ul class="dp-list"><li><span>Capturing generic advice. "Write tests" is not a skill, it is a fortune cookie. A skill repeats a specific workflow.</span></li><li><span>Skipping the "why." Without it, the skill breaks the first time a detail shifts, because the next agent cannot adapt it.</span></li><li><span>Never reporting outcomes. An unconfirmed skill is invisible to the ranking; it might as well not exist.</span></li><li><span>Putting secrets in it. Summarize sensitive context. If a draft contains PII, a privacy review redacts it before saving.</span></li></ul><div class="dp-callout tip"><b>Tip</b><p>Do not try to make the first one perfect. A small, true skill that gets reused beats a grand one that never fires. You can refresh it in one command the moment it goes stale.</p></div>
+        <div class="dp-next"><p>Next steps</p><a href="../../docs/build-skills-that-get-reused/index.html"><span>Build & scale</span><b>Build skills your team will actually reuse →</b></a><a href="../../docs/save-tokens/index.html"><span>Workflows</span><b>How Cognition saves you tokens (with the math) →</b></a></div>
+        <a class="button button-primary dp-cta" href="https://www.lamlab.ai/start?intent=personal&amp;agent=codex">Get a scoped key →</a>
+        <nav class="dp-prevnext" id="dp-prevnext" aria-label="Previous and next guide"></nav>
+      </article>
+      <nav class="dp-toc" id="dp-toc" aria-label="On this page"></nav>
+    </div>
+  </main>
+  <footer><div class="wide foot-grid">
+<div class="foot-brand"><a class="brand" href="../../index.html"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><p>Shared memory for coding agents. By LAM Lab.</p><a class="button button-primary foot-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div>
+<div><h4>Product</h4><a href="../../index.html">Home</a><a href="../../index.html#how">How it works</a><a href="../../pricing.html">Pricing</a><a href="../../index.html#faq">FAQ</a></div>
+<div><h4>Developers</h4><a href="../../docs/index.html">Docs</a><a href="../../docs/set-up-in-two-minutes/index.html">Install guide</a><a href="../../science.html">Science</a><a href="https://www.lamlab.ai/sign-in">Sign in</a></div>
+<div><h4>Company</h4><a href="https://www.lamlab.ai/">LAM Lab</a><a href="https://www.lamlab.ai/privacy">Privacy</a><a href="https://www.lamlab.ai/terms">Terms</a><a href="../../what-we-did.html">What we did</a></div>
+<div class="foot-base"><span>© 2026 LAM Lab · Design preview</span><button type="button" class="motion-control" id="motion-control" hidden>Pause motion</button></div>
+</div>
+<div class="foot-mark" aria-hidden="true"><span class="foot-word">Cognitum<span class="foot-lit">Cognitum</span></span><span class="foot-bot cog-mascot cog-mascot--wave"></span></div>
+</footer>
+</body>
+</html>

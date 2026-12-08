@@ -1,19 +1,19 @@
-// Pricing plan picker (layout after an "upgrade modal" reference). Prices from lamlab.ai/pricing.
+// Pricing plan picker. Every plan detail below is copied from the live lamlab.ai/pricing (checked Dec 9, 2026).
 (function () {
   const root = document.getElementById('picker');
   if (!root) return;
-  const ROWS = ['New skills a month', 'Recall in new sessions', 'People sharing memory', 'Decision-pattern modeling', 'Setup'];
-  const FREE = ['25', 'Free', 'Just you', 'No', 'Self-guided'];
+  const ROWS = ['New skills', 'Memory', 'People', 'Decision-pattern modeling', 'Setup'];
+  const FREE = ['25 per month', 'Personal, follows your agents', 'Just you', '—', 'Self-guided, in minutes'];
   const PLANS = {
-    free: { kick: 'Start with', name: 'Free', desc: 'Try shared memory with your own coding agents.',
+    free: { kick: 'Individuals / start here', name: 'Free', desc: 'Learn how teammates work, save reusable skills, and keep agent judgment local, with a clear monthly skill cap.',
       vals: FREE, cta: ['Start free', 'https://www.lamlab.ai/start?intent=personal'],
-      bill: [['Forever', '$0', '', 'No card needed']], note: 'Recall never counts toward your 25 skills.' },
-    pro: { kick: 'Upgrade to', name: 'Pro', desc: 'Save lessons beyond the monthly cap and share with a few people.',
-      vals: ['Unlimited', 'Free', 'Up to 5', 'Yes', 'Self-guided'], cta: ['Start 14-day free trial', 'https://www.lamlab.ai/start?intent=personal'],
-      bill: [['Monthly', '$9.99', '/mo', '14 days free']], note: 'Cancel anytime in the trial and you won’t be charged.' },
-    teams: { kick: 'Roll out', name: 'Teams', desc: 'Shared memory across people and agents, with a managed rollout.',
-      vals: ['Unlimited', 'Free', '5 or more', 'Yes', 'Managed pilot'], cta: ['Book a managed pilot', 'https://calendly.com/josephayinde64/new-meeting'],
-      bill: [['Flat fee', '$199', '', 'Managed onboarding']], note: 'Billing details are confirmed on the call.' },
+      bill: [['Forever', '$0', '', '25 new skills each month']], note: 'Retrieval stays free. Upgrade to Pro when you outgrow the cap.' },
+    pro: { kick: 'Individuals / unlimited', name: 'Pro', desc: 'For individuals and small teams that want unlimited skill saves, decision patterns, and lightweight shared memory.',
+      vals: ['Unlimited skill saves', 'Personal or lightweight shared', 'Up to five in the same brain', 'Yes', 'Product-led adoption'], cta: ['Get Pro', 'https://www.lamlab.ai/start?intent=personal'],
+      bill: [['Monthly', '$9.99', '/mo', '14 days free']], note: '14 days free, then $9.99/mo. Cancel anytime.' },
+    teams: { kick: '5+ people / managed', name: 'Teams', desc: 'For organizations that want shared memory across people and agents, with managed onboarding and the controls needed for team deployment.',
+      vals: ['Shared organizational memory', 'Multiple agents and team workflows', '5 or more', 'Security and approval controls', 'Managed pilot and onboarding'], cta: ['Book a managed pilot', 'https://www.lamlab.ai/builders'],
+      bill: [['Flat fee', '$199', '', 'Dedicated deployment support']], note: 'One clear price for the managed team offering.' },
   };
   const $ = id => document.getElementById(id);
   function show(key) {

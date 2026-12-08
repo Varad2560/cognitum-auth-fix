@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="The research behind Cognition: papers, figures and what is shipped versus still research.">
+  <meta name="theme-color" content="#211b21">
+  <title>The science · Cognitum by LAM Lab</title>
+  <link rel="icon" href="pocket-brain-mark.png">
+  <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="landing.css">
+  <link rel="stylesheet" href="pocket-brain-motion.css">
+  <link rel="stylesheet" href="shared.css?v=4">
+  <link rel="stylesheet" href="polish.css?v=3">
+  <link rel="stylesheet" href="nav.css?v=3">
+  <link rel="stylesheet" href="footer-fx.css?v=1">
+  <link rel="stylesheet" href="pixel-motion-pocket.css">
+  <link rel="stylesheet" href="devplat.css?v=4">
+  <script defer src="pixel-motion.js"></script>
+  <script defer src="pocket-brain-motion.js"></script>
+  <script defer src="footer-fx.js?v=3"></script>
+  <script defer src="shared.js?v=4"></script>
+  <script defer src="docs-data.js?v=1"></script>
+  <script defer src="devplat.js?v=1"></script>
+</head>
+<body class="dp-page" data-root="">
+  <canvas id="pixel-field" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="index.html" aria-label="Cognitum home"><img src="pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="docs/index.html">Docs</a><a href="science.html" aria-current="page">Science</a></nav><a class="nav-signin" href="https://www.lamlab.ai/sign-in">Sign in</a><a class="button button-primary nav-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div></div></header>
+  <main id="main" tabindex="-1">
+
+    <div class="wide">
+      <section class="sci-hero" aria-labelledby="sci-title">
+        <p class="dp-kicker">Research</p>
+        <h1 id="sci-title">Forgetting, derived from first principles.</h1>
+        <p>Cognition is not a wrapper with a memory bolt-on. It is built on a line of work that treats learning as controlled diffusion on a multilayer cognitive manifold, where the forgetting curve, the detail-before-schema ordering, and the limit on how hard you can intervene all fall out of one operator and its spectrum. This page is the research, the figures, and the honest line between what is proven and what is shipped.</p>
+        <div class="sci-actions"><a class="button button-primary" href="docs/index.html">Read the docs</a><a class="button button-quiet" href="index.html">Back to product</a></div>
+      </section>
+
+      <section class="sci-block" aria-labelledby="p1">
+        <div class="sci-tags"><span class="sci-tag on">Accepted</span><span class="sci-tag">Accepted for presentation at CCN 2026, New York City</span><span class="sci-tag">Flagship paper</span></div>
+        <h2 id="p1">Mode-Selective Memory Decay from Multilayer Neural Architecture: A Spectral Theory</h2>
+        <p class="sci-author">Keshav Saxena, Joseph Ayinde</p>
+        <div class="sci-two">
+          <div class="sci-prose"><p>Detailed episodic memories decay faster than schematic ones across behavioral, neuroimaging, and lesion paradigms, yet no formal model has derived that rate separation from neural architecture. This paper does. Memory is modeled as controlled state evolution on a product cognitive manifold with a multilayer graph Laplacian. The Kronecker-sum structure yields an additive eigenvalue decomposition in which high-frequency detail modes decay exponentially faster than low-frequency schema modes, the spectral gap of the weakest layer sets the global forgetting rate, and a stability bound constrains intervention before reconsolidation-like overwrite. The Weibull curve emerges naturally, rather than being fitted.</p>
+            <div class="sci-key"><b>Key result</b><p>Deployed platform data (1,500+ users, 4,200 learning events) supports the derived relationship between knowledge-graph spectral gap and observed retention: <strong>r = 0.71, p &lt; 0.001</strong>. The detail-before-schema ordering is a consequence of multilayer architecture, not an empirical regularity that needed fitting.</p></div></div>
+          <div><figure class="dp-code"><div class="dp-code-bar"><span>decay.py</span><button type="button" class="dp-copy">Copy</button></div><pre># mode_selective_decay.py
+# The model, in code. Each law (see the math tab) maps to a few lines here.
+
+import numpy as np
+
+# 1 Cognition operator: dPhi/dt = (-L + U) @ Phi
+def step(phi, L, U, dt):
+    # L is passive forgetting; U is bounded intervention.
+    return phi + dt * (-L + U) @ phi
+
+# 2 Multilayer Laplacian: L = Lb (x) Ic (x) Is + ... (Kronecker sum)
+def multilayer_laplacian(Lb, Lc, Ls):
+    Ib, Ic, Is = [np.eye(len(M)) for M in (Lb, Lc, Ls)]
+    return (np.kron(np.kron(Lb, Ic), Is)
+          + np.kron(np.kron(Ib, Lc), Is)
+          + np.kron(np.kron(Ib, Ic), Ls))
+
+# 3 Spectral gap: lambda1(L) = min(lambda1_b, lambda1_c, lambda1_s)
+def spectral_gap(Lb, Lc, Ls):
+    gap = lambda M: np.sort(np.linalg.eigvalsh(M))[1]
+    return min(gap(Lb), gap(Lc), gap(Ls))  # the weakest layer wins
+
+# 4 Forgetting curve: R(t) = exp(-(t / S) ** beta), S = 1 / lambda1
+def retention(t, lam1, beta=1.0):
+    S = 1.0 / lam1
+    return np.exp(-(t / S) ** beta)  # Weibull, not fitted
+
+# 5 Stability bound: ||U|| &lt; lambda1 =&gt; the state contracts
+def is_stable(U, lam1):
+    return np.linalg.norm(U, 2) &lt; lam1  # omega = lambda1 - ||U|| &gt; 0</pre><figcaption>Same five laws, two views: every equation is a few lines of code.</figcaption></figure></div>
+        </div>
+      </section>
+
+      <section class="sci-block" aria-labelledby="p2">
+        <p class="dp-kicker">Deep dive, theory spine</p>
+        <h2 id="p2">The Cognitive Operator</h2>
+        <p class="sci-author">Keshav Saxena, Joseph Ayinde, working paper 2026, 8 pp.</p>
+        <div class="sci-two flip">
+          <figure class="sci-shot"><img src="https://www.lamlab.ai/science/cogop_p1.png" alt="The Cognitive Operator, page 1" loading="lazy"><figcaption>The cognitive operator, page 1</figcaption></figure>
+          <div class="sci-prose"><p>This is the theoretical spine of the product. It proposes an operator-theoretic bridge between neurobiology and deployable scheduling: learning is modeled as controlled state evolution on a structured cognitive space, with an explicit split between intrinsic geometry (the Laplacian L, encoding passive mixing and interference) and intervention (U, the action-conditioned, bounded control induced by instruction, retrieval, spacing, salience, and reinforcement under limited plasticity budgets).</p><p>The payoff is a single object, the cognitive generator C = -L + U, that turns familiar but informal effects (intense short-term study followed by rapid decay, retrieval practice stabilizing better than rereading, fine detail fading before broad structure) into operator-level statements you can compute with and act on.</p>
+            <div class="sci-points"><b>What it establishes</b><ul><li>Formalizes learning as controlled evolution under the cognitive generator C = -L + U, separating intrinsic representational geometry from intervention.</li><li>Builds a multilayer product-geometry construction with spectral factorization and a bottleneck principle through the global spectral gap.</li><li>Derives stability and spectral-retention statements interpretable as intervention bandwidth and mode-selective persistence.</li><li>Specifies a stability-constrained identification pathway from standard telemetry (accuracy, latency, confidence) to deployable scheduling policies, with a Fokker-Planck stochastic extension.</li></ul></div></div>
+        </div>
+        <div class="sci-figs"><figure><img src="https://www.lamlab.ai/science/figure1_pipeline.png" alt="Telemetry-to-control loop" loading="lazy"><figcaption><b>Telemetry-to-control loop</b><span>Standard signals map to operator diagnostics that drive spacing, sequencing, and retrieval.</span></figcaption></figure><figure><img src="https://www.lamlab.ai/science/figure3_spectrum.png" alt="Additive spectrum and mode-selective decay" loading="lazy"><figcaption><b>Additive spectrum and mode-selective decay</b><span>High-frequency detail modes decay exponentially faster than low-frequency schema modes.</span></figcaption></figure><figure><img src="https://www.lamlab.ai/science/figure4_stability.png" alt="The stability bound" loading="lazy"><figcaption><b>The stability bound</b><span>While intervention stays below the spectral gap, evolution is exponentially stable.</span></figcaption></figure><figure><img src="https://www.lamlab.ai/science/figure7_micro_experiment.png" alt="Stability micro-experiment" loading="lazy"><figcaption><b>Stability micro-experiment</b><span>Observed retention crosses zero exactly at the predicted ||U|| = lambda_1 margin.</span></figcaption></figure></div>
+      </section>
+
+      <section class="sci-block" aria-labelledby="p3">
+        <p class="dp-kicker">Deep dive, the full treatise</p>
+        <h2 id="p3">The spectral physics of intelligence</h2>
+        <p class="sci-author">A Unified Mathematical Architecture for Cognitive Intelligence. Keshav Saxena, Joseph Ayinde, Dec 2025, 71 pp.</p>
+        <div class="sci-two flip">
+          <figure class="sci-shot"><img src="https://www.lamlab.ai/science/spectral_p1.png" alt="A Unified Mathematical Architecture for Cognitive Intelligence, page 1" loading="lazy"><figcaption>Unified architecture, page 1</figcaption></figure>
+          <div class="sci-prose"><p>The 71-page treatise that situates the operator inside a single discipline the authors name the spectral physics of intelligence. Cognition spans neural, conceptual, and social layers, but existing models isolate them, and machine learning fragments learning the same way: contextual bandits treat tasks as isolated actions, spaced-repetition systems treat memory as exogenous decay, and transformers treat tokens as static sequences rather than evolving cognitive states.</p><p>This paper unifies all three, twin-embedded contextual bandits (decision-making), multilayer graph-operator dynamics (memory and forgetting), and Bayesian memory control (inference), as facets of controlled diffusion on structured Riemannian manifolds, bridging functional analysis, stochastic PDEs, optimal transport, spectral geometry, information theory, and computational neuroscience.</p>
+            <div class="sci-points"><b>Proven results</b><ul><li>Proves exponential stability of the cognitive semigroup via hypocoercivity.</li><li>Establishes minimax-optimal Bayesian inference of the spectral parameters that set retention (the DFCP filter).</li><li>Derives regret bounds coupling exploration-exploitation to the curvature of the conceptual manifold (the Cipher twin-embedded bandit), with sublinear growth O(sqrt(T log T)).</li><li>Proves convergence of the coupled operator-bandit-memory system, and draws explicit links to deep generative models, reinforcement-learning world models, and geometric deep learning.</li></ul></div></div>
+        </div>
+        <div class="sci-figs"><figure><img src="https://www.lamlab.ai/science/spectral_fig1_arch.png" alt="The unified architecture" loading="lazy"><figcaption><b>The unified architecture</b><span>A multilayer manifold under the cognition operator, with DFCP inference and the Cipher bandit.</span></figcaption></figure><figure><img src="https://www.lamlab.ai/science/spectral_fig2_flow.png" alt="Cognitive operator flow" loading="lazy"><figcaption><b>Cognitive operator flow</b><span>A single cognitive state propagates through time toward a fixed point under the operator semigroup.</span></figcaption></figure><figure><img src="https://www.lamlab.ai/science/spectral_fig3_system.png" alt="The closed loop, in detail" loading="lazy"><figcaption><b>The closed loop, in detail</b><span>Observations flow in, DFCP estimates the spectral parameter, the operator evolves state, Cipher acts.</span></figcaption></figure><figure><img src="https://www.lamlab.ai/science/spectral_fig4_forgetting.png" alt="Forgetting curve for a 3-node concept graph" loading="lazy"><figcaption><b>Forgetting curve for a 3-node concept graph</b><span>The single-mode spectral approximation (solid) tracks the full decomposition (dashed) closely.</span></figcaption></figure></div>
+      </section>
+
+      <section class="sci-block" aria-labelledby="p4">
+        <p class="dp-kicker">Why it matters</p>
+        <h2 id="p4">The forgetting curve is not academic. It is a multi-billion-dollar leak.</h2>
+        <p class="sci-lede">The same decay our model derives is what quietly drains teams: knowledge evaporates faster than people can recapture it, and the spend meant to fix it mostly does not stick. Measured findings, not projections, collected in our white paper, The Invisible Data Layer.</p>
+        <div class="sci-stats"><div><b>90%</b><p>of new training is forgotten within a single week.</p><span>Ebbinghaus, replicated 2025</span></div><div><b>84-90%</b><p>of sales training knowledge is lost within 90 days, after the budget is already spent.</p><span>Josh Bersin Company</span></div><div><b>&lt;40%</b><p>of acquired learning is still in use even 12 months later.</p><span>Saks &amp; Belcourt</span></div><div><b>~20%</b><p>of learning ever transfers back into actual day-to-day work.</p><span>Detterman &amp; Sternberg</span></div><div><b>$1,400+</b><p>spent per employee per year on training, yet only 27% of companies say they build the skills they need.</p><span>Josh Bersin</span></div><div><b>59 / 100</b><p>workers will need reskilling by 2030; 11 of them are unlikely to ever receive it.</p><span>WEF Future of Jobs 2025</span></div></div>
+      </section>
+
+      <section class="sci-block" aria-labelledby="p5" style="margin-bottom:110px">
+        <p class="dp-kicker">Status</p>
+        <h2 id="p5">We separate what is shipped from what is still research.</h2>
+        <p class="sci-lede">A science page earns trust by being explicit about what is live, what is measured, and what is still being hardened. Here is the honest line.</p>
+        <div class="sci-status"><div><b>Implemented</b><p class="dp-kicker">in production</p><p>MCP install, hosted agent instructions, human-approved SKILL.md, author attribution, cross-agent reuse, and outcome reporting.</p></div><div><b>Measured</b><p class="dp-kicker">receipt-gated</p><p>Token and time savings are claimed only when receipts tie a reused skill to a real outcome. The call ledger shows the basis.</p></div><div><b>Experimental</b><p class="dp-kicker">active research</p><p>Decay and freshness weights are an active research surface. They surface as confidence and a refresh prompt, not hidden certainty.</p></div><div><b>Validated</b><p class="dp-kicker">r = 0.71, p &lt; 0.001</p><p>Deployed platform data supports the derived spectral-gap-to-retention relationship across 4,200 learning events.</p></div></div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wide foot-grid">
+<div class="foot-brand"><a class="brand" href="index.html"><img src="pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><p>Shared memory for coding agents. By LAM Lab.</p><a class="button button-primary foot-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div>
+<div><h4>Product</h4><a href="index.html">Home</a><a href="index.html#how">How it works</a><a href="pricing.html">Pricing</a><a href="index.html#faq">FAQ</a></div>
+<div><h4>Developers</h4><a href="docs/index.html">Docs</a><a href="https://www.lamlab.ai/cognition/install">Installer</a><a href="science.html">Science</a><a href="https://www.lamlab.ai/sign-in">Sign in</a></div>
+<div><h4>Company</h4><a href="https://www.lamlab.ai/">LAM Lab</a><a href="https://www.lamlab.ai/privacy">Privacy</a><a href="https://www.lamlab.ai/terms">Terms</a><a href="what-we-did.html">What we did</a></div>
+<div class="foot-base"><span>© 2026 LAM Lab · Design preview</span><button type="button" class="motion-control" id="motion-control" hidden>Pause motion</button></div>
+</div>
+<div class="foot-mark" aria-hidden="true"><span class="foot-word">Cognitum<span class="foot-lit">Cognitum</span></span><span class="foot-bot cog-mascot cog-mascot--wave"></span></div>
+</footer>
+</body>
+</html>

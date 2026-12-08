@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="A good skill lets the next agent repeat a workflow with less context, not more. Here is the anatomy of one that gets retrieved and applied instead of ignored, the anti-patterns that kill reuse, and how to close the loop so it compounds.">
+  <meta name="theme-color" content="#211b21">
+  <title>Build skills your team will actually reuse · Cognitum by LAM Lab</title>
+  <link rel="icon" href="../../pocket-brain-mark.png">
+  <link rel="preload" href="../../assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../landing.css">
+  <link rel="stylesheet" href="../../pocket-brain-motion.css">
+  <link rel="stylesheet" href="../../shared.css?v=4">
+  <link rel="stylesheet" href="../../polish.css?v=3">
+  <link rel="stylesheet" href="../../nav.css?v=3">
+  <link rel="stylesheet" href="../../footer-fx.css?v=1">
+  <link rel="stylesheet" href="../../pixel-motion-pocket.css">
+  <link rel="stylesheet" href="../../devplat.css?v=4">
+  <script defer src="../../pixel-motion.js"></script>
+  <script defer src="../../pocket-brain-motion.js"></script>
+  <script defer src="../../footer-fx.js?v=3"></script>
+  <script defer src="../../shared.js?v=4"></script>
+  <script defer src="../../docs-data.js?v=1"></script>
+  <script defer src="../../devplat.js?v=1"></script>
+</head>
+<body class="dp-page" data-root="../../" data-doc="build-skills-that-get-reused">
+  <canvas id="pixel-field" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="../../index.html" aria-label="Cognitum home"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../pricing.html">Pricing</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../science.html">Science</a></nav><a class="nav-signin" href="https://www.lamlab.ai/sign-in">Sign in</a><a class="button button-primary nav-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div></div></header>
+  <main id="main" tabindex="-1">
+
+    <div class="wide dp-layout">
+      <aside class="dp-side" id="dp-side" aria-label="Docs"></aside>
+      <article class="dp-article">
+        <nav class="dp-crumb" aria-label="Breadcrumb"><a href="../../docs/index.html">docs</a> / build & scale</nav>
+        <span class="dp-meta">Technical · 9 min read</span>
+        <h1>Build skills your team will actually reuse</h1>
+        <p class="dp-lede">A good skill lets the next agent repeat a workflow with less context, not more. Here is the anatomy of one that gets retrieved and applied instead of ignored, the anti-patterns that kill reuse, and how to close the loop so it compounds.</p>
+        <p>Anyone can save a note. The hard part, the part that decides whether your brain becomes infrastructure or a graveyard, is writing skills that future agents actually retrieve and apply. This guide is the craft of that: what a reusable skill is made of, what separates the ones that fire from the ones that rot, and how to keep the loop healthy over time.</p><h2 id="the-four-sections-and-what-each-is-really-for">The four sections, and what each is really for</h2><p>Every skill has the same four parts. They are not bureaucracy; each one does a specific job, and skipping any of them breaks reuse in a predictable way.</p><ul class="dp-list"><li><span>When to fire: the trigger an agent will recognize later. This is the single most important section, because a skill that never matches its situation is dead weight no matter how good its steps are.</span></li><li><span>Steps: the ordered actions, concrete enough to repeat without you in the room. If a step assumes context only you have, it will not transfer.</span></li><li><span>Checks: how to know it worked, and the failure modes to watch for. This is what lets the agent verify rather than hope, and catch the case where the steps ran but the outcome is wrong.</span></li><li><span>Why it works: the judgment underneath. This is what lets the skill survive small changes instead of shattering the first time a detail shifts.</span></li></ul><h2 id="the-trigger-is-everything">The trigger is everything</h2><p>Spend your effort here. A trigger that is too vague (&quot;deployment issues&quot;) either never fires or fires on everything, which trains agents to ignore it. A trigger that is too narrow (&quot;the exact stack trace from last Tuesday&quot;) never matches again. The target is the recognizable situation: the symptom plus the context that makes it specific, written so an agent who has never seen the problem would still know that now is the moment.</p><div class="dp-callout tip"><b>Tip</b><p>Test it by reading only the &quot;When to fire&quot; section and asking: would a stranger know to load this now? If you have to read the steps to understand when it applies, the trigger is underspecified.</p></div><h2 id="why-it-works-is-what-makes-it-durable">Why it works is what makes it durable</h2><p>This is the section people skip and the one that determines lifespan. Steps tell an agent what to do; the why tells it what to do when the steps do not quite fit. The world drifts: a flag gets renamed, a path moves, an API changes shape. A skill with only steps breaks at the first drift. A skill that explains why the steps work lets the next agent adapt them. This is also, not coincidentally, the part that decays slowest, because principles outlive their specifics.</p><h2 id="capture-the-dead-ends-too">Capture the dead ends, too</h2><p>The most underrated thing you can put in a skill is the alternatives you rejected and why. Without them, the next agent re-walks the dead end you already mapped, which is exactly the rediscovery cost you were trying to eliminate. &quot;We tried X; it fails because Y; do Z instead&quot; is worth more than &quot;do Z,&quot; because it inoculates against the wrong turn.</p><h2 id="the-anti-patterns-that-kill-reuse">The anti-patterns that kill reuse</h2><div class="dp-callout warn"><b>Heads up</b><p>If it could be a tweet, it is not a skill. Generic advice (&quot;write tests,&quot; &quot;be careful with prod,&quot; &quot;validate input&quot;) does not earn retrieval, because it gives the next agent nothing it did not already know. A skill must let another agent repeat a specific workflow with less context than you had.</p></div><ul class="dp-list"><li><span>Too generic: advice that applies everywhere helps nowhere specifically. Capture the particular workflow, not the principle.</span></li><li><span>No checks: steps without a way to verify them produce confident-but-wrong runs. Always include how to know it worked.</span></li><li><span>Buried trigger: if the agent has to read the whole skill to know whether it applies, it will not load it in time.</span></li><li><span>Secrets inline: never put keys, tokens, or full transcripts in a skill. Summarize sensitive context; a privacy review redacts PII before saving.</span></li></ul><h2 id="close-the-loop-every-time">Close the loop, every time</h2><p>Writing the skill is half of it. The other half is reporting outcomes after it is applied, because that is the signal that decides what surfaces next. Helpful outcomes strengthen a skill through synaptic plasticity and push it up the ranking; stale or wrong ones depress it and eventually retire it. A skill nobody confirms is invisible to the ranking, so even a brilliant one stays buried until the loop closes.</p><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>&quot;that skill helped&quot;        →  strengthens, ranks higher
+&quot;that was stale, step 2 changed&quot;  →  flags it to refresh</pre><figcaption>Both signals are valuable. The negative one is what keeps the brain honest instead of accumulating confident rot.</figcaption></figure><h2 id="test-before-you-trust">Test before you trust</h2><div class="dp-callout tip"><b>Tip</b><p>Before relying on a skill you are unsure of, especially one you did not write, run &quot;does this skill work?&quot; It smoke-tests structure, conciseness, and freshness and returns a concise pass or fail. A skill that fails should be refreshed before reuse, not applied blindly, because skills take priority over the model&#x27;s generic behavior and a bad one will confidently lead the agent astray.</p></div>
+        <div class="dp-next"><p>Next steps</p><a href="../../docs/plasticity-and-decay/index.html"><span>Core concepts</span><b>Plasticity and decay: why good skills rise and stale ones fade →</b></a><a href="../../docs/one-brain-every-agent/index.html"><span>Build & scale</span><b>One brain, every agent: extrapolating Cognition across hosts and teammates →</b></a></div>
+        <a class="button button-primary dp-cta" href="https://www.lamlab.ai/start?intent=personal&amp;agent=codex">Get a scoped key →</a>
+        <nav class="dp-prevnext" id="dp-prevnext" aria-label="Previous and next guide"></nav>
+      </article>
+      <nav class="dp-toc" id="dp-toc" aria-label="On this page"></nav>
+    </div>
+  </main>
+  <footer><div class="wide foot-grid">
+<div class="foot-brand"><a class="brand" href="../../index.html"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><p>Shared memory for coding agents. By LAM Lab.</p><a class="button button-primary foot-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div>
+<div><h4>Product</h4><a href="../../index.html">Home</a><a href="../../index.html#how">How it works</a><a href="../../pricing.html">Pricing</a><a href="../../index.html#faq">FAQ</a></div>
+<div><h4>Developers</h4><a href="../../docs/index.html">Docs</a><a href="../../docs/set-up-in-two-minutes/index.html">Install guide</a><a href="../../science.html">Science</a><a href="https://www.lamlab.ai/sign-in">Sign in</a></div>
+<div><h4>Company</h4><a href="https://www.lamlab.ai/">LAM Lab</a><a href="https://www.lamlab.ai/privacy">Privacy</a><a href="https://www.lamlab.ai/terms">Terms</a><a href="../../what-we-did.html">What we did</a></div>
+<div class="foot-base"><span>© 2026 LAM Lab · Design preview</span><button type="button" class="motion-control" id="motion-control" hidden>Pause motion</button></div>
+</div>
+<div class="foot-mark" aria-hidden="true"><span class="foot-word">Cognitum<span class="foot-lit">Cognitum</span></span><span class="foot-bot cog-mascot cog-mascot--wave"></span></div>
+</footer>
+</body>
+</html>

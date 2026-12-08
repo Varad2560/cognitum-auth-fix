@@ -49,7 +49,7 @@
   .pricing-page .nav-inner,.pricing-page .scrolled .nav-inner{position:relative;width:calc(100% - 24px);min-height:99px;gap:6px;padding:6px 6px 53px;border-color:#554951;background:#1a161bf2;border-radius:16px}
   .pricing-page .site-header .brand{border:0;background:none;padding:4px 8px;min-height:37px}
   .pricing-page .nav-cta{min-height:37px;padding:7px 10px}
-  .pricing-page .site-header nav{position:absolute;inset:auto 6px 6px;min-height:44px;display:grid;grid-template-columns:1fr 1fr 1fr .75fr .86fr;gap:0;padding:0 3px;border:0;border-radius:10px;background:#241d25}
+  .pricing-page .site-header nav{position:absolute;inset:auto 6px 6px;min-height:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0 3px;border:0;border-radius:10px;background:#241d25}
   .pricing-page .site-header nav a{justify-content:center;white-space:nowrap;font-size:.81rem;padding:0 2px}
   .pricing-hero{padding:150px 0 58px}
   .plans-heading,.pricing-notes{grid-template-columns:1fr}
@@ -63,3 +63,4 @@
   .plan-action{grid-column:1}
 }
 @media(prefers-reduced-motion:reduce){.pricing-page #pixel-field{display:none}}
+.pricing-hero h1{font-size:clamp(2.7rem,6.4vw,5.8rem);max-width:15ch}

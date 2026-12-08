@@ -2,10 +2,11 @@
 (function () {
   const right = document.querySelector('.site-header .nav-right');
   if (!right) return;
+  const root = document.body.dataset.root || '';
   const here = location.pathname.split('/').pop() || 'index.html';
   const links = [
-    ['index.html#product', 'Explore'], ['index.html#memory', 'Memory'], ['pricing.html', 'Pricing'],
-    ['index.html#faq', 'FAQ'], ['https://www.lamlab.ai/cognition/install', 'Docs'], ['https://www.lamlab.ai/sign-in', 'Sign in'],
+    [root + 'index.html', 'Home'], [root + 'pricing.html', 'Pricing'],
+    [root + 'docs/index.html', 'Docs'], [root + 'science.html', 'Science'], ['https://www.lamlab.ai/sign-in', 'Sign in'],
   ];
   const btn = document.createElement('button');
   btn.className = 'menu-toggle'; btn.type = 'button';

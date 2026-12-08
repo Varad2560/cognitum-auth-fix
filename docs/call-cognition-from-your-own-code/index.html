@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Use Cognition as an API: one HTTPS endpoint, your Cognition key, and the same tools your coding agents call. Works from curl, Python, TypeScript or any MCP client.">
+  <meta name="theme-color" content="#211b21">
+  <title>Call Cognition from your own code · Cognitum by LAM Lab</title>
+  <link rel="icon" href="../../pocket-brain-mark.png">
+  <link rel="preload" href="../../assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../landing.css">
+  <link rel="stylesheet" href="../../pocket-brain-motion.css">
+  <link rel="stylesheet" href="../../shared.css?v=4">
+  <link rel="stylesheet" href="../../polish.css?v=3">
+  <link rel="stylesheet" href="../../nav.css?v=3">
+  <link rel="stylesheet" href="../../footer-fx.css?v=1">
+  <link rel="stylesheet" href="../../pixel-motion-pocket.css">
+  <link rel="stylesheet" href="../../devplat.css?v=4">
+  <script defer src="../../pixel-motion.js"></script>
+  <script defer src="../../pocket-brain-motion.js"></script>
+  <script defer src="../../footer-fx.js?v=3"></script>
+  <script defer src="../../shared.js?v=4"></script>
+  <script defer src="../../docs-data.js?v=1"></script>
+  <script defer src="../../devplat.js?v=1"></script>
+</head>
+<body class="dp-page" data-root="../../" data-doc="call-cognition-from-your-own-code">
+  <canvas id="pixel-field" aria-hidden="true"></canvas>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="../../index.html" aria-label="Cognitum home"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="../../index.html">Home</a><a href="../../pricing.html">Pricing</a><a href="../../docs/index.html" aria-current="page">Docs</a><a href="../../science.html">Science</a></nav><a class="nav-signin" href="https://www.lamlab.ai/sign-in">Sign in</a><a class="button button-primary nav-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div></div></header>
+  <main id="main" tabindex="-1">
+
+    <div class="wide dp-layout">
+      <aside class="dp-side" id="dp-side" aria-label="Docs"></aside>
+      <article class="dp-article">
+        <nav class="dp-crumb" aria-label="Breadcrumb"><a href="../../docs/index.html">docs</a> / build & scale</nav>
+        <span class="dp-meta">Technical · 4 min read</span>
+        <h1>Call Cognition from your own code</h1>
+        <p class="dp-lede">Use Cognition as an API: one HTTPS endpoint, your Cognition key, and the same tools your coding agents call. Works from curl, Python, TypeScript or any MCP client.</p>
+        <p>This guide uses the same MCP endpoint as your coding agent. It speaks JSON-RPC over HTTPS: send a tool name and arguments to call a tool available to your key from a script, backend job or app.</p><div class="dp-callout note"><b>Note</b><p>Create a Cognition install key at lamlab.ai/start. A personal key (cog_me_*) can belong to a solo or team workspace. In a team workspace, it can read memory and skills shared with you and can save if it has write permission. Keep the key on your server, in an environment variable, never in browser code.</p></div><h2 id="the-endpoint">The endpoint</h2><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>POST https://www.cognitionus.com/api/integrations/claude-code/mcp/v1
+Authorization: Bearer $COGNITION_API_KEY
+Content-Type: application/json
+Accept: application/json, text/event-stream</pre><figcaption>Both Accept types are required by the MCP transport. A missing or invalid key returns 401.</figcaption></figure><h2 id="try-it-with-curl">Try it with curl</h2><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>curl -sS https://www.cognitionus.com/api/integrations/claude-code/mcp/v1 \
+  -H &quot;Authorization: Bearer $COGNITION_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -H &quot;Accept: application/json, text/event-stream&quot; \
+  -d &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/call&quot;,
+       &quot;params&quot;:{&quot;name&quot;:&quot;cognition_list_workspaces&quot;,&quot;arguments&quot;:{}}}&#x27;</pre><figcaption>The answer is in result.content[0].text, which is itself a JSON string. Parse it a second time.</figcaption></figure><h2 id="python-no-extra-packages">Python, no extra packages</h2><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>import json, os, urllib.request
+
+URL = &quot;https://www.cognitionus.com/api/integrations/claude-code/mcp/v1&quot;
+
+def call(tool, args):
+    body = json.dumps({&quot;jsonrpc&quot;: &quot;2.0&quot;, &quot;id&quot;: 1, &quot;method&quot;: &quot;tools/call&quot;,
+                       &quot;params&quot;: {&quot;name&quot;: tool, &quot;arguments&quot;: args}}).encode()
+    req = urllib.request.Request(URL, data=body, headers={
+        &quot;Authorization&quot;: f&quot;Bearer {os.environ[&#x27;COGNITION_API_KEY&#x27;]}&quot;,
+        &quot;Content-Type&quot;: &quot;application/json&quot;,
+        &quot;Accept&quot;: &quot;application/json, text/event-stream&quot;,
+    })
+    with urllib.request.urlopen(req) as res:
+        return json.loads(json.load(res)[&quot;result&quot;][&quot;content&quot;][0][&quot;text&quot;])
+
+print(call(&quot;cognition_recall&quot;, {&quot;query&quot;: &quot;how we handle deploys&quot;}))</pre></figure><h2 id="typescript-with-the-mcp-sdk">TypeScript, with the MCP SDK</h2><figure class="dp-code"><div class="dp-code-bar"><span>code</span><button type="button" class="dp-copy">Copy</button></div><pre>import { Client } from &quot;@modelcontextprotocol/sdk/client/index.js&quot;;
+import { StreamableHTTPClientTransport } from &quot;@modelcontextprotocol/sdk/client/streamableHttp.js&quot;;
+
+const client = new Client({ name: &quot;my-app&quot;, version: &quot;1.0.0&quot; });
+await client.connect(new StreamableHTTPClientTransport(
+  new URL(&quot;https://www.cognitionus.com/api/integrations/claude-code/mcp/v1&quot;),
+  { requestInit: { headers: { Authorization: `Bearer ${process.env.COGNITION_API_KEY}` } } },
+));
+
+try {
+  const res = await client.callTool({ name: &quot;cognition_recall&quot;, arguments: { query: &quot;how we handle deploys&quot; } });
+  const block = Array.isArray(res.content) ? res.content[0] : undefined;
+  if (res.isError || block?.type !== &quot;text&quot;) throw new Error(&quot;Recall did not return a text result&quot;);
+  console.log(JSON.parse(block.text));
+} finally {
+  await client.close();
+}</pre><figcaption>npm install @modelcontextprotocol/sdk. client.listTools() lists tools available to this key and their input schemas.</figcaption></figure><h2 id="the-five-calls-most-apps-need">The five calls most apps need</h2><div class="dp-table"><table><thead><tr><th>Tool</th><th>Arguments</th><th>What it returns</th></tr></thead><tbody><tr><td>cognition_assist</td><td>intent_text, optional project_key</td><td>The skills, decisions and project context that apply to a task</td></tr><tr><td>cognition_recall</td><td>query, optional project_key</td><td>What Cognition knows about a topic</td></tr><tr><td>cognition_recent_sessions</td><td>optional project_key, limit</td><td>Where work left off: the latest handoffs</td></tr><tr><td>cognition_list_workspaces</td><td>none</td><td>Your workspaces and the ones shared with you</td></tr><tr><td>cognition_remember</td><td>text, optional project_key</td><td>Saves a memory. This writes: only send what the person approved</td></tr></tbody></table></div><p>Every other tool works the same way. Call tools/list (or client.listTools()) to see each one with its input schema.</p><h2 id="good-to-know">Good to know</h2><ul class="dp-list"><li><span>Calls use the key's identity, workspace and permissions. Private workspaces stay private.</span></li><li><span>For a save, use a key with write permission and check the tool's approval requirements.</span></li><li><span>Check for JSON-RPC errors and MCP tool errors, even on a successful HTTP response. The examples parse JSON text for their specific tools; other tools can return plain text or use different fields, so do not assume every result has an ok field.</span></li><li><span>For aggregate usage rather than memory tools, use the separate metrics API described at lamlab.ai/docs/metrics-api.</span></li><li><span>Never put secrets, credentials or raw personal data into remember or save calls.</span></li></ul>
+        <div class="dp-next"><p>Next steps</p><a href="../../docs/one-brain-every-agent/index.html"><span>Build & scale</span><b>One brain, every agent: extrapolating Cognition across hosts and teammates →</b></a><a href="../../docs/use-cognition-in-chatgpt-and-claude/index.html"><span>Get started</span><b>Use Cognition in ChatGPT and Claude →</b></a></div>
+        <a class="button button-primary dp-cta" href="https://www.lamlab.ai/start?intent=personal&amp;agent=codex">Get a scoped key →</a>
+        <nav class="dp-prevnext" id="dp-prevnext" aria-label="Previous and next guide"></nav>
+      </article>
+      <nav class="dp-toc" id="dp-toc" aria-label="On this page"></nav>
+    </div>
+  </main>
+  <footer><div class="wide foot-grid">
+<div class="foot-brand"><a class="brand" href="../../index.html"><img src="../../pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><p>Shared memory for coding agents. By LAM Lab.</p><a class="button button-primary foot-cta" href="https://www.lamlab.ai/start?intent=personal">Start free</a></div>
+<div><h4>Product</h4><a href="../../index.html">Home</a><a href="../../index.html#how">How it works</a><a href="../../pricing.html">Pricing</a><a href="../../index.html#faq">FAQ</a></div>
+<div><h4>Developers</h4><a href="../../docs/index.html">Docs</a><a href="../../docs/set-up-in-two-minutes/index.html">Install guide</a><a href="../../science.html">Science</a><a href="https://www.lamlab.ai/sign-in">Sign in</a></div>
+<div><h4>Company</h4><a href="https://www.lamlab.ai/">LAM Lab</a><a href="https://www.lamlab.ai/privacy">Privacy</a><a href="https://www.lamlab.ai/terms">Terms</a><a href="../../what-we-did.html">What we did</a></div>
+<div class="foot-base"><span>© 2026 LAM Lab · Design preview</span><button type="button" class="motion-control" id="motion-control" hidden>Pause motion</button></div>
+</div>
+<div class="foot-mark" aria-hidden="true"><span class="foot-word">Cognitum<span class="foot-lit">Cognitum</span></span><span class="foot-bot cog-mascot cog-mascot--wave"></span></div>
+</footer>
+</body>
+</html>

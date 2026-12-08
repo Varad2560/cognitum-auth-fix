@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>First check-in · Cognitum</title>
+<link rel="icon" href="pocket-brain-mark.png">
+<link rel="stylesheet" href="assets/geist.css">
+<style>
+:root{--bg:#211b21;--card:#1b171c;--edge:#4b3e48;--cream:#f3e9de;--muted:#cfc4c2;--sub:#a99ca3;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#ded3d1;font:16px/1.55 Geist,"Segoe UI",system-ui,sans-serif}
+a{color:var(--cream)}
+.wrap{width:min(1200px,calc(100% - 32px));margin:0 auto;padding:48px 0 96px}
+.kick{font:500 .8rem/1.4 var(--mono);color:var(--sub)}
+h1{margin:10px 0 0;color:var(--cream);font-size:clamp(2.2rem,5vw,3.6rem);font-weight:550;letter-spacing:-.05em;line-height:1.02}
+h2{margin:0;color:var(--cream);font-size:1.6rem;font-weight:550;letter-spacing:-.03em}
+.lede{max-width:680px;margin-top:14px;color:var(--muted)}
+section{margin-top:56px}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}
+.tabs,.size{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1px solid var(--edge);border-radius:12px;background:var(--card)}
+.tabs button,.size button{border:0;background:none;color:#d9cbd3;font:inherit;font-size:.88rem;min-height:36px;padding:0 12px;border-radius:8px;cursor:pointer}
+.tabs button[aria-pressed=true],.size button[aria-pressed=true]{background:var(--cream);color:#201820}
+.stage{display:flex;justify-content:center;padding:20px;border:1px solid var(--edge);border-radius:18px;background:#171419;overflow:hidden}
+.frame{border:1px solid #594954;border-radius:14px;overflow:hidden;background:#211b21;box-shadow:0 22px 60px #0e090f99}
+.frame iframe{display:block;border:0;transform-origin:0 0}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid #392e39;font:500 .76rem/1 var(--mono);color:var(--sub);background:var(--card)}
+.bar a{margin-left:auto;font-size:.76rem}
+.hint{margin-top:10px;color:var(--sub);font-size:.88rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl{overflow-x:auto;border:1px solid var(--edge);border-radius:12px}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #392e39}
+th{font:500 .72rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--sub);background:var(--card)}
+tr:last-child td{border-bottom:0}
+td code{font:500 .84rem var(--mono);color:var(--cream)}
+.tag{display:inline-block;font:600 .7rem/1 var(--mono);padding:5px 7px;border-radius:6px;white-space:nowrap}
+.built{background:#8fc79d;color:#14251a}.live{border:1px solid var(--edge);color:var(--sub)}.next{background:#f0b27a;color:#2a1a0c}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{padding:20px;border:1px solid var(--edge);border-radius:14px;background:var(--card)}
+.card b{color:var(--cream);font-weight:550}
+.card p{margin:8px 0 0;font-size:.94rem}
+ol{padding-left:20px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.stage{padding:10px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kick">Cognitum site v7 · layout applied to all docs · Dec 9, 2026</p>
+  <h1>Pricing, Docs and Science in the new design.</h1>
+  <p class="lede">Click from the new homepage to all three, on desktop and mobile. Below that are the current live URLs and where each should lead. It keeps the current v4 look until the brand colour and logo are settled.</p>
+
+  <section aria-labelledby="pv">
+    <div class="sec-head">
+      <h2 id="pv">1. Clickable preview</h2>
+      <div class="size" role="group" aria-label="Screen size"><button type="button" data-w="1440" aria-pressed="true">Desktop 1440</button><button type="button" data-w="375" aria-pressed="false">Mobile 375</button></div>
+    </div>
+    <div class="tabs" role="group" aria-label="Jump to page" style="margin-bottom:12px">
+      <button type="button" data-p="index.html" aria-pressed="true">Home</button>
+      <button type="button" data-p="pricing.html" aria-pressed="false">Pricing</button>
+      <button type="button" data-p="docs/index.html" aria-pressed="false">Docs</button>
+      <button type="button" data-p="docs/set-up-in-two-minutes/index.html" aria-pressed="false">Setup article</button>
+      <button type="button" data-p="science.html" aria-pressed="false">Science</button>
+    </div>
+    <div class="stage" id="stage"><div class="frame" id="frame"><div class="bar"><span id="addr">index.html</span><a id="open" href="index.html" target="_blank" rel="noopener">Open full page ↗</a></div><iframe id="view" src="index.html" title="Site preview"></iframe></div></div>
+    <p class="hint">The page inside is live: use its own nav (or the ☰ menu on mobile) to click through. Sign in, Start free and plan buttons go to the live product, as they do today.</p>
+  </section>
+
+  <section aria-labelledby="pages">
+    <h2 id="pages" style="margin-bottom:16px">2. What's in it</h2>
+    <div class="grid">
+      <div class="card"><b>Pricing</b><p>Every Pricing link opens the new plan picker. Prices and plan details are copied from the live pricing page: Free $0, Pro $9.99/mo after 14 days free, Teams $199 flat fee.</p></div>
+      <div class="card"><b>Docs → Developer platform</b><p>Its own front door for developers, away from the sign-up path. It holds all 17 guides in the live groups, the slash commands and a link to Science. One article, "Set up Cognition in two minutes", is the layout template: side nav, "On this page" and previous/next.</p></div>
+      <div class="card"><b>Science</b><p>The live research content in the new look: the papers, figures, code sample, statistics and what is shipped versus still research.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="urls">
+    <h2 id="urls" style="margin-bottom:16px">3. Current URLs and where they should lead</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Live URL</th><th>Should lead to</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td><code>/cognition</code> (home)</td><td>New homepage</td><td><span class="tag built">Built</span></td></tr>
+        <tr><td><code>/pricing</code></td><td>New pricing page (plan picker)</td><td><span class="tag built">Built</span></td></tr>
+        <tr><td><code>/docs</code></td><td>Developer platform home</td><td><span class="tag built">Built</span></td></tr>
+        <tr><td><code>/docs/set-up-in-two-minutes</code></td><td>Same URL, new article layout</td><td><span class="tag built">Built</span></td></tr>
+        <tr><td><code>/docs/*</code> (other 16 guides)</td><td>Same URLs, new article layout</td><td><span class="tag built">Built</span></td></tr>
+        <tr><td><code>/science</code></td><td>New Science page, linked from the nav and the Developer platform</td><td><span class="tag built">Built</span></td></tr>
+        <tr><td><code>/cognition/install</code></td><td>Stays the working installer (tool and OS picker); linked from Docs, every article side nav and the footer</td><td><span class="tag live">Keep live</span></td></tr>
+        <tr><td><code>/start</code>, <code>/sign-in</code>, <code>/builders</code> (Teams pilot)</td><td>Stay on the live product; checkout untouched</td><td><span class="tag live">Keep live</span></td></tr>
+        <tr><td><code>/use-cases</code>, <code>/benchmarks</code>, <code>/security</code></td><td>In the live nav, not in the new nav yet</td><td><span class="tag next">Your call</span></td></tr>
+        <tr><td>Footer: <code>/compare</code>, <code>/team-brain</code>, <code>/ask</code>, <code>/value</code>, <code>/developers/*</code>, <code>/news</code>, <code>/careers</code></td><td>Not in the new footer yet; <code>/developers/*</code> could move into the Developer platform</td><td><span class="tag next">Your call</span></td></tr>
+        <tr><td><code>/privacy</code>, <code>/terms</code></td><td>Stay live, linked from the new footer</td><td><span class="tag live">Keep live</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="hint">New nav and footer on every page: Home, Pricing, Docs, Science. Jo does the live switch and checks that existing links and checkout still work.</p>
+  </section>
+
+</main>
+<script>
+(() => {
+  const stage = document.getElementById('stage'), frame = document.getElementById('frame'), view = document.getElementById('view');
+  const addr = document.getElementById('addr'), open = document.getElementById('open');
+  let w = 1440;
+  const fit = () => {
+    const room = stage.clientWidth - 42, s = Math.min(1, room / w), h = w === 375 ? 760 : 820;
+    view.style.width = w + 'px'; view.style.height = h + 'px'; view.style.transform = `scale(${s})`;
+    frame.style.width = (w * s + 2) + 'px'; view.parentElement.style.height = '';
+    frame.style.height = (h * s + 33) + 'px';
+  };
+  const press = (group, btn) => group.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === btn));
+  document.querySelector('.size').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; w = +b.dataset.w; press(b.parentElement, b); fit(); });
+  document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; view.src = b.dataset.p; press(b.parentElement, b); });
+  view.addEventListener('load', () => { try { const full = view.contentWindow.location.pathname, base = location.pathname.replace(/[^/]*$/, ''); const p = full.startsWith(base) ? (full.slice(base.length) || 'index.html') : full; addr.textContent = p; open.href = p;
+    document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === p)); } catch {} });
+  addEventListener('resize', fit); fit();
+})();
+</script>
+</body>
+</html>
