@@ -10,7 +10,7 @@ Checked against the live site on Dec 9, 2026. "Built" = exists in `cognitum-site
 | `/pricing` | `pricing.html` (plan picker, prices and plan details from live) | **Built** |
 | `/docs` | `docs/` (same URL) (Developer platform home: 17 guides in 6 groups, slash commands, Science link) | **Built** |
 | `/science` | `science.html` | **Built** |
-| `/start?intent=personal` (Start free / Get Pro) | stays live | Keep |
+| `/start?intent=personal` (Start free / Get Pro) | `start.html` (Which AI → Google sign-in → Connect; real logos; no key step for Claude/ChatGPT) | **Built** (sign-in is faked in the preview) |
 | `/sign-in` | stays live | Keep |
 | `/builders` (Teams: "Book a managed pilot" on live pricing) | stays live | Keep. Note: v4 sent Teams to Calendly; v5 now matches live `/builders` |
 
