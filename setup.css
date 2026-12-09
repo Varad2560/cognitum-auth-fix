@@ -1,0 +1,54 @@
+/* Setup flow (Which AI → Sign in → Connect). Cognitum tokens; matches landing.css look. */
+
+/* lamlab.ai/cognitum style: plum #211b21, cream #f3e9de, Geist, pink mono eyebrows, 10/14px radius */
+.setup{
+  --bg:#211b21;--surf:#2a222a;--surf2:#1b171d;--line:#392e39;--line2:#60515d;
+  --cream:#f3e9de;--cream-line:#e3d3c7;--ink:#201820;--text:#f5eaf2;--muted:#b3a3af;--pink:#e8c1d8;
+  --ok:#8fd6ad;--mono:"Geist Mono",ui-monospace,monospace;
+}
+.setup{max-width:720px;margin:0 auto;padding:120px 16px 96px;color:var(--text);position:relative;z-index:1}
+.setup :focus-visible{outline:2px solid var(--pink);outline-offset:2px;border-radius:10px}
+.setup background-image:radial-gradient(rgba(245,234,242,.setup .07) 1px,.setup transparent 1px);background-size:14px 14px}
+.setup{max-width:720px;margin:0 auto;padding:56px 16px 80px}
+.setup .stepline{font:500 11.8px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.setup .stepline b{color:var(--pink);font-weight:500}
+.setup .bar{display:flex;gap:6px;margin-bottom:24px}
+.setup .bar span{width:56px;height:3px;border-radius:2px;background:var(--line)}
+.setup .bar span.on{background:var(--cream)}
+.setup h1{font-size:44px;line-height:1.05;font-weight:650;letter-spacing:-.04em;margin:0 0 10px;color:var(--cream)}
+.setup .sub{color:var(--muted);font-size:17px;margin:0 0 32px}
+.setup .list{display:grid;gap:12px}
+.setup .pick{display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:16px 20px;background:var(--surf);border:1px solid var(--line);border-radius:14px;text-align:left;cursor:pointer;color:inherit;text-decoration:none;font:inherit}
+.setup .pick:hover{border-color:var(--line2);background:#30272f}
+.setup .tile{width:44px;height:44px;border-radius:10px;background:#fff;display:grid;place-items:center;flex:none}
+.setup .pick b{display:block;font-weight:600;font-size:18px;color:var(--cream)}.setup .pick small{color:var(--muted);font-size:14px}
+.setup .pick .go{margin-left:auto;color:var(--muted);font-size:20px}
+.setup .card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:28px}
+.setup .who{display:flex;gap:14px;align-items:center;padding-bottom:20px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.setup .who b{display:block;font-weight:600;color:var(--cream)}.setup .who small{color:var(--muted);font-size:14px}
+.setup .btn{min-height:48px;padding:0 20px;border-radius:10px;border:1px solid transparent;font-weight:550;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;text-decoration:none}
+.setup .btn.pri{background:var(--cream);color:var(--ink);border-color:var(--cream-line)}.setup .btn.pri:hover{background:#fff}
+.setup .btn.google{background:var(--cream);color:var(--ink);border-color:var(--cream-line);width:100%}
+.setup .btn.google:hover{background:#fff}
+.setup .fine{font-size:14px;color:var(--muted);margin:12px 0 0;text-align:center}
+.setup .steps{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:12px;counter-reset:s}
+.setup .steps li{display:flex;gap:12px;font-size:15px;color:var(--text)}
+.setup .steps li::before{counter-increment:s;content:counter(s);width:24px;height:24px;border-radius:50%;border:1px solid var(--line2);color:var(--pink);font:500 12px var(--mono);display:grid;place-items:center;flex:none}
+.setup .url{display:flex;gap:10px;align-items:center;background:var(--surf2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:6px 6px 6px 14px;font:400 14px var(--mono);margin-bottom:20px}
+.setup .url code{flex:1}
+.setup .copy{min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--cream-line);background:var(--cream);color:var(--ink);font:550 13px "Geist";cursor:pointer}
+.setup .copy.done{background:var(--ok);border-color:var(--ok)}
+.setup .status{display:flex;gap:12px;align-items:center;padding:16px 20px;border-radius:10px;border:1px solid var(--line);background:var(--surf2)}
+.setup .status .dot{width:10px;height:10px;border-radius:50%;background:var(--line2);flex:none}
+.setup .status b{display:block;font-weight:600;color:var(--cream)}.setup .status p{margin:0;font-size:14px;color:var(--muted)}
+.setup .status.checking .dot{background:var(--pink);animation:pulse 1.8s infinite}
+.setup .status.ok{border-color:#3d5e4c;background:#1f2a24}.setup .status.ok .dot{background:var(--ok)}
+.setup .status .btn{margin-left:auto}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,193,216,.5)}70%{box-shadow:0 0 0 8px rgba(232,193,216,0)}100%{box-shadow:0 0 0 0 rgba(232,193,216,0)}}
+.setup .toast{display:flex;gap:10px;align-items:center;background:#1f2a24;border:1px solid #3d5e4c;color:var(--ok);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:500;margin-bottom:16px}
+.setup .back{display:inline-block;margin-top:24px;color:var(--muted);font-size:14px;font-weight:500;background:none;border:0;cursor:pointer;padding:8px 0}
+.setup .manual{margin-top:32px;font-size:14px;color:var(--muted)}
+.setup .review{position:fixed;right:12px;bottom:12px;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px;display:none;gap:4px;flex-wrap:wrap;max-width:300px;z-index:20}
+.setup .review.show{display:flex}.setup .review a{color:var(--text);padding:4px 6px;border-radius:4px;background:var(--surf2);text-decoration:none}
+@media(max-width:640px){.setup{padding:96px 16px 64px}.setup h1{font-size:34px}.setup .card{padding:20px}}
+@media (prefers-reduced-motion:reduce){.setup .status.checking .dot{animation:none}}
