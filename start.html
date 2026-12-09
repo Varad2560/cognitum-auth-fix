@@ -8,14 +8,16 @@
 <link rel="icon" href="pocket-brain-mark.png">
 <link rel="preload" href="assets/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="landing.css">
+<link rel="stylesheet" href="pixel-motion-pocket.css">
 <link rel="stylesheet" href="shared.css?v=4">
 <link rel="stylesheet" href="polish.css?v=3">
 <link rel="stylesheet" href="nav.css?v=3">
 <link rel="stylesheet" href="footer-fx.css?v=1">
 <link rel="stylesheet" href="setup.css?v=1">
-<script defer src="landing.js"></script><script defer src="footer-fx.js?v=3"></script><script defer src="shared.js?v=4"></script>
+<script defer src="landing.js"></script><script defer src="pixel-motion.js"></script><script defer src="footer-fx.js?v=3"></script><script defer src="shared.js?v=4"></script>
 </head>
 <body>
+<canvas id="pixel-field" aria-hidden="true"></canvas>
 <a class="skip" href="#app">Skip to setup</a>
 <header class="site-header" id="header"><div class="nav-inner"><a class="brand" href="index.html" aria-label="Cognitum home"><img src="pocket-brain-mark.png" alt="" width="24" height="27"><span>Cognitum</span></a><div class="nav-right"><nav aria-label="Main"><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="docs/index.html">Docs</a><a href="science.html">Science</a></nav><a class="mobile-pricing" href="pricing.html">Pricing</a><a class="nav-signin" href="https://www.lamlab.ai/sign-in">Sign in</a><a class="button button-primary nav-cta" href="start.html">Start free</a></div></div></header>
 <main class="setup" id="app" tabindex="-1" aria-live="polite"></main>
