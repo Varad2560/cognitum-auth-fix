@@ -39,9 +39,9 @@ const OPENAI='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"
 const TERM='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3" fill="#171717"/><path d="M7 9.5l3 2.5-3 2.5M12 15h5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const GOOGLE='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.1 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.8 3.6-4.9 6.7-4.9z"/></svg>';
 const AIS={claude:{name:"Claude",where:"claude.ai and the desktop app",logo:CLAUDE,
-  steps:["In Claude, open Settings → Connectors.","Add a custom connector named Cognition with the link below.","Click Connect and approve access. Come back here."]},
+  steps:["In Claude, open Settings → Connectors.","Add a custom connector named Cognitum with the link below.","Click Connect and approve access. Come back here."]},
  chatgpt:{name:"ChatGPT",where:"chatgpt.com and the desktop app",logo:OPENAI,
-  steps:["In ChatGPT, open Settings → Apps & Connectors.","Create a custom app named Cognition with the link below.","Approve access, then come back here."]}};
+  steps:["In ChatGPT, open Settings → Apps & Connectors.","Create a custom app named Cognitum with the link below.","Approve access, then come back here."]}};
 const STATES=["pick","signin","connect","checking","connected"];
 const qs=new URLSearchParams(location.search);
 const S={state:STATES.includes(qs.get("state"))?qs.get("state"):"pick",ai:AIS[qs.get("app")]?qs.get("app"):"claude",justBack:qs.has("back"),timer:null};
@@ -63,8 +63,8 @@ function render(){
   if(S.state==="pick"){
     app.innerHTML=head(1,"Connect","Which AI do you use?","Connect it once. Every chat remembers what you approve.")+`
     <div class="list">
-      ${Object.entries(AIS).map(([id,x])=>`<button class="pick" data-id="${id}"><span class="tile">${x.logo}</span><span><b>Connect ${x.name}</b><small>${x.where}</small></span><span class="go" aria-hidden="true">→</span></button>`).join("")}
-      <a class="pick" href="https://www.lamlab.ai/cognition/install" id="coding"><span class="tile">${TERM}</span><span><b>Connect your coding agent</b><small>Claude Code, Codex, Cursor and Gemini CLI</small></span><span class="go" aria-hidden="true">→</span></a>
+      ${Object.entries(AIS).map(([id,x])=>`<button class="pick" data-id="${id}"><span class="tile">${x.logo}</span><span><b>Connect ${x.name}</b><small>${x.where}</small></span></button>`).join("")}
+      <a class="pick" href="https://www.lamlab.ai/cognition/install" id="coding"><span class="tile">${TERM}</span><span><b>Connect your coding agent</b><small>Claude Code, Codex, Cursor and Gemini CLI</small></span></a>
     </div>
     <p class="manual">Chat apps connect with sign-in, no key needed. Coding agents use the guided installer.</p>`;
     app.querySelectorAll("button.pick").forEach(b=>b.onclick=()=>set({ai:b.dataset.id,state:signedIn()?"connect":"signin"}));
@@ -84,7 +84,7 @@ function render(){
   else{
     const st=S.state;
     app.innerHTML=head(st==="connected"?3:2,st==="connected"?"Done":"Save a first memory",st==="connected"?`${a.name} is connected`:`Connect ${a.name}`,
-      st==="connected"?"Ask it to remember something, then approve it. That's your first memory.":`You're signed in. Add Cognition to ${a.name}, then come back to this tab.`)+`
+      st==="connected"?"Ask it to remember something, then approve it. That's your first memory.":`You're signed in. Add Cognitum to ${a.name}, then come back to this tab.`)+`
     ${S.justBack&&st==="connect"?`<div class="toast" role="status">✓ Signed in with Google. You're back where you left off.</div>`:""}
     <div class="card">
       <div class="who"><span class="tile">${a.logo}</span><span><b>${a.name}</b><small>${a.where}</small></span></div>
