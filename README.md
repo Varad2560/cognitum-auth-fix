@@ -1,0 +1,32 @@
+# Cognitum sign-in fix
+
+Fixes the bug Jo reported on 2026-12-11: lamlab.ai/sign-in (Clerk) still shows the old white branding and the old product name.
+
+The design already exists: the Cognitum sign-up screen in `Varad2560/cognitum-site` (`signup.html`, `auth.css`). This repo holds what is needed to apply it to the live Clerk sign-in.
+
+## 1. Clerk dashboard (fixes the Google and email-code steps)
+Customization → Branding / Application:
+- **Application name:** `Cognitum`
+- **Logo:** `assets/cognitum-mark.png`
+- **Theme:** dark. Primary colour `#f3e9de`, background `#1b161b`.
+
+These steps (Continue with Google, email code, emails) read the name and logo from the dashboard, so the code change alone will not fix them.
+
+## 2. Code (fixes the sign-in page itself)
+In `src/components/auth/AuthPageFrame.tsx`, replace the light `authPageAppearance` with the one in `clerk-appearance.ts`, and set the page background to `#0f0c0f`. Copy `assets/cognitum-mark.png` to `/public`.
+
+## 3. Check
+Fresh browser profile → lamlab.ai/sign-in → Continue with Google, then the email-code path. Both should show "Cognitum", the new mark and the dark theme.
+
+## Tokens (from auth.css / landing.css)
+| Use | Value |
+|---|---|
+| Page background | `#0f0c0f` |
+| Card | `#1b161b`, border `#2e262d`, radius 24px |
+| Heading text (cream) | `#f3e9de` |
+| Body text | `#a99aa3` |
+| Primary button | `#f3e9de` bg, `#201820` text, pill |
+| Secondary button | `#1b171d` bg, `#60515d` border, white text |
+| Input | `#171419` bg, `#60515d` border, radius 14px |
+| Link / focus | `#e8c1d8` |
+| Font | Geist |
