@@ -1,4 +1,22 @@
-# Cognitum sign-in fix
+# Cognitum site + sign-in fix
+
+This repo holds the full Cognitum design preview (same files as `Varad2560/cognitum-site`, main) plus the fix for the sign-in bug, so everything is in one place.
+
+## What's here
+| Path | What it is |
+|---|---|
+| `signup.html` + `auth.css` + `auth.js` | The Cognitum sign-in / sign-up design (source of truth for the look) |
+| `start.html` | New setup flow (pick your AI, one path) |
+| `index.html`, `pricing.html`, `science.html`, `docs/` | Public site pages |
+| `clerk-appearance.ts` | Drop-in `authPageAppearance` that applies this design to the live Clerk sign-in |
+| `preview.html` | Mock of the Clerk sign-in + email-code steps with that theme |
+| `URL-MAP.md` | Which file maps to which live lamlab.ai URL |
+
+Run locally: `python -m http.server 8000`, then open http://localhost:8000.
+
+---
+
+## Sign-in fix
 
 Fixes the bug Jo reported on 2026-12-11: lamlab.ai/sign-in (Clerk) still shows the old white branding and the old product name.
 

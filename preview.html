@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview · Cognitum sign-in (Clerk theme)</title>
+<style>
+@font-face{font-family:Geist;src:url(assets/geist-latin.woff2) format("woff2");font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#0f0c0f;font-family:Geist,"Segoe UI",system-ui,sans-serif;color:#f3e9de;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:40px 16px}
+.note{font-size:12px;color:#6f6369;text-align:center;max-width:420px;line-height:1.5}
+.steps{display:flex;gap:8px}
+.steps button{all:unset;cursor:pointer;font-size:13px;padding:8px 14px;border-radius:99px;border:1px solid #2e262d;color:#a99aa3}
+.steps button[aria-pressed=true]{background:#2f262e;color:#fff}
+.card{width:400px;max-width:100%;background:#1b161b;border:1px solid #2e262d;border-radius:24px;padding:40px 36px 0;overflow:hidden}
+.logo{width:28px;height:32px;display:block;margin:0 auto 20px;image-rendering:pixelated}
+h1{margin:0;text-align:center;font-size:20px;font-weight:500;letter-spacing:-.03em}
+.sub{margin:6px 0 0;text-align:center;font-size:14px;color:#a99aa3}
+.social{margin-top:28px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;border-radius:99px;background:#1b171d;border:1px solid #60515d;color:#fff;font:inherit;font-size:15px;cursor:pointer}
+.social:hover{background:#2c242f;border-color:#9b8297}
+.div{display:flex;align-items:center;gap:12px;margin:24px 0;color:#6f6369;font-size:13px}
+.div:before,.div:after{content:"";flex:1;height:1px;background:#2e262d}
+label{display:block;font-size:13px;color:#a99aa3;margin-bottom:8px}
+input{width:100%;min-height:52px;padding:0 18px;border-radius:14px;border:1px solid #60515d;background:#171419;color:#fff;font:inherit;font-size:15px}
+input:focus{outline:2px solid #e8c1d8;outline-offset:2px}
+.primary{margin-top:16px;width:100%;min-height:52px;border-radius:99px;border:1px solid #e3d3c7;background:#f3e9de;color:#201820;font:inherit;font-size:15px;font-weight:550;cursor:pointer}
+.primary:hover{background:#fffbf6}
+.otp{display:flex;gap:8px;justify-content:center;margin-top:24px}
+.otp input{width:46px;padding:0;text-align:center;font-size:20px}
+.foot{margin:32px -36px 0;padding:18px;text-align:center;font-size:13px;color:#a99aa3;border-top:1px solid #2e262d}
+.foot a{color:#e8c1d8;text-decoration:none}
+.foot small{display:block;margin-top:10px;color:#6f6369;font-size:11px}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="steps" role="group" aria-label="Sign-in step">
+  <button aria-pressed="true" data-s="1">Sign in</button>
+  <button aria-pressed="false" data-s="2">Email code</button>
+</div>
+
+<div class="card">
+  <img class="logo" src="assets/cognitum-mark.png" alt="Cognitum">
+  <section data-step="1">
+    <h1>Sign in to Cognitum</h1>
+    <p class="sub">Welcome back. Please sign in to continue</p>
+    <button class="social"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.6-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.5z"/></svg>Continue with Google</button>
+    <div class="div">or</div>
+    <label for="em">Email address</label>
+    <input id="em" type="email" placeholder="Enter your email address">
+    <button class="primary" data-go="2">Continue</button>
+  </section>
+  <section data-step="2" hidden>
+    <h1>Check your email</h1>
+    <p class="sub">to continue to Cognitum</p>
+    <div class="otp" aria-label="Verification code"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"><input maxlength="1"></div>
+    <button class="primary">Continue</button>
+  </section>
+  <div class="foot">Don't have an account? <a href="#">Sign up</a><small>Secured by Clerk</small></div>
+</div>
+
+<p class="note">Design preview only. This mimics Clerk's sign-in using the values in clerk-appearance.ts; the real Clerk screen will differ slightly in spacing.</p>
+<script>
+const show=s=>{document.querySelectorAll('[data-step]').forEach(x=>x.hidden=x.dataset.step!==s);document.querySelectorAll('.steps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s))};
+document.querySelectorAll('.steps button').forEach(b=>b.onclick=()=>show(b.dataset.s));
+document.querySelector('[data-go]').onclick=()=>show('2');
+</script>
+</body></html>
