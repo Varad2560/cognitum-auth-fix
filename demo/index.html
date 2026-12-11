@@ -1,0 +1,38 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Return to setup: demo</title>
+<style>
+body{margin:0;font:15px/1.45 system-ui,sans-serif;background:#0f0c0f;color:#f3e9de;display:flex;flex-direction:column;align-items:center;padding:24px}
+.bar{display:flex;gap:8px;margin-bottom:16px}.bar button{background:#1b171d;color:#f3e9de;border:1px solid #60515d;border-radius:99px;padding:8px 16px;cursor:pointer}.bar button.on{background:#f3e9de;color:#201820}
+.phone{width:360px;min-height:560px;background:#1b161b;border:1px solid #2e262d;border-radius:28px;padding:28px;box-sizing:border-box;position:relative}
+.url{font:12px monospace;color:#a99aa3;background:#171419;border-radius:8px;padding:6px 10px;margin-bottom:20px}
+h2{margin:6px 0 10px;font-size:24px;font-weight:600}p{color:#a99aa3;margin:0 0 16px}
+.steps{display:flex;gap:6px;margin-bottom:18px}.steps i{flex:1;height:4px;border-radius:2px;background:#2e262d}.steps i.d{background:#f3e9de}
+.btn{display:block;width:100%;padding:12px;border-radius:99px;border:0;margin-bottom:10px;font-weight:600;cursor:pointer;background:#f3e9de;color:#201820}.btn.s{background:#1b171d;color:#fff;border:1px solid #60515d}
+.pick a{display:block;padding:12px 0;border-bottom:1px solid #2e262d;color:#f3e9de}
+.bad{color:#ff8a7a}.good{color:#7fe0a8}.log{width:360px;margin-top:14px;font-size:13px;color:#a99aa3}
+</style></head><body>
+<div class="bar"><button id="b0">Before (today)</button><button id="b1">After (with fix)</button></div>
+<div class="phone"><div class="url" id="url"></div><div id="screen"></div></div>
+<div class="log" id="log"></div>
+<script>
+// Same logic as setup-return.ts
+const KEY="lamlab:setup-return";
+const rememberSetup=s=>{const p="/start?step="+s+"&resumed=1";sessionStorage.setItem(KEY,p);return p};
+const pendingSetup=()=>{const p=sessionStorage.getItem(KEY);return p&&p.startsWith("/start")?p:null};
+const afterAuthUrl=d=>pendingSetup()??d, inSetup=()=>pendingSetup()!==null, clearSetup=()=>sessionStorage.removeItem(KEY);
+
+let fix=false;const $=id=>document.getElementById(id),log=[];
+const say=(t,c="")=>{log.push(`<div class="${c}">${log.length+1}. ${t}</div>`);$('log').innerHTML=log.join("")};
+const steps=n=>`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<n?'d':''}"></i>`).join("")}</div>`;
+function go(path){$('url').textContent="lamlab.ai"+path;const s=$('screen');
+ if(path.startsWith("/start")&&path.includes("step=connect")){s.innerHTML=steps(2)+`<h2>Connect your agent</h2><p>Signed in. Pick the tool Cognitum should remember for.</p><button class="btn" onclick="finish()">Claude Code</button><button class="btn s" onclick="finish()">Cursor</button><button class="btn s" onclick="finish()">Codex</button>`;say("Back on setup, at the next step.","good")}
+ else if(path.startsWith("/start")){s.innerHTML=steps(1)+`<h2>Let's connect your account.</h2><p>Save your agent's memory to your account and carry it across Claude Code, Cursor, Codex and Gemini.</p><button class="btn" onclick="auth('Google')">Continue with Google</button><button class="btn s" onclick="auth('Create account')">Create account</button>`}
+ else if(path=="/sso-callback"){s.innerHTML=`<p style="margin-top:200px;text-align:center">Finishing Google sign-in…</p>`}
+ else if(path.startsWith("/cognition/dashboard")){s.innerHTML=`<h2>Dashboard</h2><p class="bad">Paused at Account. Setup is not complete.</p><button class="btn">Resume setup</button>`;say("Landed on the dashboard. Setup lost.","bad");setTimeout(()=>{if(!inSetup())picker()},900)}
+}
+function picker(){$('screen').innerHTML+=`<div style="position:absolute;inset:0;background:#000a;border-radius:28px;padding:60px 24px"><div style="background:#f7f3ec;color:#15171b;border-radius:16px;padding:20px" class="pick"><b>Who is this for?</b><a style="color:#15171b">Developer</a><a style="color:#15171b">My clinic or hospital</a><a style="color:#15171b">My clinical AI company</a></div></div>`;say("\"Who is this for?\" popup appears and points to clinical.","bad")}
+function auth(how){say(`Taps ${how}.`);const back=fix?rememberSetup("connect"):null;go("/sso-callback");say("Signs in with Clerk.");
+ setTimeout(()=>{const target=fix?afterAuthUrl("/cognition/dashboard"):"/cognition/dashboard";say("Clerk sends them to "+target);go(target)},1200)}
+function finish(){clearSetup();$('screen').innerHTML=steps(4)+`<h2>You're set up.</h2><p>Cognitum is connected.</p>`;say("Setup finished.","good")}
+function mode(f){fix=f;clearSetup();log.length=0;$('log').innerHTML="";$('b0').className=f?"":"on";$('b1').className=f?"on":"";go("/start?step=account")}
+$('b0').onclick=()=>mode(false);$('b1').onclick=()=>mode(true);mode(false);
+</script></body></html>

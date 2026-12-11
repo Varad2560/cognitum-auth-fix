@@ -16,6 +16,12 @@ Run locally: `python -m http.server 8000`, then open http://localhost:8000.
 
 ---
 
+## Return-to-setup fix
+
+Keeps users on setup after Google sign-in or Create account (Jack's report, 2026-12-11). See `RETURN-TO-SETUP.md` and `setup-return.ts`.
+
+---
+
 ## Sign-in fix
 
 Fixes the bug Jo reported on 2026-12-11: lamlab.ai/sign-in (Clerk) still shows the old white branding and the old product name.
